@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<link rel="icon" href="data:," />
+<title>Merry Christmas</title>
+<!-- SITE_BASE：换域名时改这三行，以及 c/config.js 里的 SITE_BASE（默认 https://noel.zkeyoned.com） -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Noel" />
+<meta property="og:title" content="Merry Christmas · a tree that grows for you" />
+<meta property="og:description" content="Tap to open a small Christmas card: meteors, a star, and a tree that grows out of stardust." />
+<meta property="og:url" content="https://noel.zkeyoned.com/c/" />
+<meta property="og:image" content="https://noel.zkeyoned.com/og.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Merry Christmas" />
+<meta name="twitter:description" content="Tap to open a small Christmas card." />
+<meta name="twitter:image" content="https://noel.zkeyoned.com/og.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Noto+Serif+SC:wght@400&display=swap" rel="stylesheet" />
+<style>
+  /* 文字颜色由 config.js 的主题表写入，这里只是默认值（rose-night） */
+  :root{
+    --ink:#ffe6f2;
+    --ink-dim:rgba(255,220,236,.75);
+    --accent:#ff9fd0;
+    --script-glow:rgba(255,120,190,.55);
+    --code-k:#ffb3d8;
+    --code-s:#ffe8c4;
+    --code-f:#bcd3ff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;overflow:hidden;background:#000;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;}
+  #scene{position:fixed;inset:0;width:100%;height:100%;display:block;}
+
+  /* ---------- 左上角代码框（默认不显示，code=true 才出现） ---------- */
+  .codebox{
+    position:fixed;top:28px;left:28px;width:420px;z-index:5;
+    display:none;opacity:0;transition:opacity .9s ease;pointer-events:none;
+  }
+  body[data-code="1"] .codebox{display:block}
+  .codebox.on{opacity:1}
+  .codebar{padding:0 0 7px;border-bottom:1px solid rgba(255,255,255,.18);}
+  .codename{font:12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+    color:rgba(255,255,255,.58);letter-spacing:.16em;}
+  #code{margin:12px 0 0;padding:0 0 1.2em;min-height:0;counter-reset:ln;max-height:min(62vh,560px);overflow:hidden;
+    -webkit-mask-image:linear-gradient(transparent,#000 7%,#000 82%,transparent);mask-image:linear-gradient(transparent,#000 7%,#000 82%,transparent);
+    font:14.5px/1.9 ui-monospace,SFMono-Regular,Menlo,monospace;
+    color:rgba(255,255,255,.82);white-space:pre-wrap;word-break:break-word;
+    text-shadow:0 1px 10px rgba(0,0,0,.85);}
+  #code .ln{display:block;min-height:1.9em;}
+  #code .ln::before{counter-increment:ln;content:counter(ln);
+    display:inline-block;width:1.7em;margin-right:.9em;text-align:right;
+    color:rgba(255,255,255,.34);font-size:.9em}
+  #code .tok-c{color:rgba(255,255,255,.46)}
+  #code .tok-k{color:var(--code-k)}
+  #code .tok-s{color:var(--code-s)}
+  #code .tok-f{color:var(--code-f)}
+  #code .caret{display:inline-block;width:6px;height:14px;margin-left:1px;vertical-align:-2px;
+    background:rgba(255,255,255,.7);animation:blink 1.05s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+
+  /* ---------- 右侧祝福 ---------- */
+  .blessing{position:fixed;left:62%;top:28%;width:35%;z-index:4;
+    pointer-events:none;color:var(--ink);}
+  .script{
+    font-family:"Great Vibes",cursive;
+    font-size:clamp(44px,4.7vw,76px);line-height:1.05;
+    color:#fff;letter-spacing:.02em;white-space:nowrap;
+    text-shadow:0 0 18px var(--script-glow),0 0 46px var(--script-glow);
+  }
+  .script .ch{opacity:0;display:inline-block;will-change:opacity}
+  .cn{margin-top:26px;font-family:"Great Vibes","Kaiti SC","STKaiti",cursive;}
+  .cn .line{
+    font-size:clamp(24px,2.25vw,34px);line-height:1.75;letter-spacing:.02em;font-weight:400;
+    color:var(--ink);opacity:0;
+    text-shadow:0 2px 18px rgba(0,0,0,.7);
+    white-space:pre-wrap;word-break:break-word;
+  }
+  .cn .to{font-size:clamp(28px,2.6vw,40px);letter-spacing:.02em;color:#fff;margin-bottom:10px;font-weight:400}
+  .cn .from{margin-top:18px;text-align:right;font-size:clamp(20px,1.8vw,28px);letter-spacing:.02em;
+    color:var(--ink-dim);opacity:0}
+  .cn .ch{opacity:0;display:inline-block;will-change:opacity;transition:none}
+
+  /* ---------- 中文：正文用 Noto Serif SC ---------- */
+  body[data-lang="zh"] .cn{font-family:"Noto Serif SC","Songti SC","STSong",serif;}
+  body[data-lang="zh"] .cn .line{font-size:clamp(18px,1.62vw,25px);line-height:2.05;letter-spacing:.07em}
+  body[data-lang="zh"] .cn .to{font-size:clamp(21px,1.95vw,30px);letter-spacing:.09em;margin-bottom:12px}
+  body[data-lang="zh"] .cn .from{font-size:clamp(15px,1.35vw,21px);letter-spacing:.09em;margin-top:22px}
+
+  /* ---------- ending=letter：下部居中信笺 ---------- */
+  body[data-ending="letter"] .blessing{
+    left:0;right:0;top:auto;bottom:2.2%;width:auto;
+    padding:0 8vw;text-align:center;
+  }
+  body[data-ending="letter"] .script{font-size:clamp(34px,3vw,46px)}
+  body[data-ending="letter"] .cn{margin-top:clamp(6px,1vh,10px)}
+  body[data-ending="letter"] .cn .line{font-size:clamp(21px,1.95vw,28.5px);line-height:1.68}
+  body[data-ending="letter"] .cn .to{font-size:clamp(24px,2.2vw,32px);margin-bottom:8px}
+  body[data-ending="letter"] .cn .from{font-size:clamp(17px,1.4vw,21px);text-align:center;margin-top:12px}
+
+
+  /* ---------- 开卡封面 ---------- */
+  .gate{
+    position:fixed;inset:0;z-index:60;margin:0;padding:0;border:0;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:#040206;color:var(--ink);font-family:inherit;cursor:pointer;
+    -webkit-tap-highlight-color:transparent;outline:none;
+    transition:opacity .55s ease,transform .55s ease;
+  }
+  .gate-halo{position:absolute;inset:0;pointer-events:none;opacity:.12;
+    background:radial-gradient(56% 44% at 50% 45%,var(--accent),transparent 70%)}
+  .gate-inner{position:relative;display:flex;flex-direction:column;align-items:center;padding:0 24px;text-align:center}
+  .env{position:relative;width:min(64vw,272px);aspect-ratio:1.56/1;perspective:900px;margin-bottom:min(6.6vh,44px)}
+  .env-back{position:absolute;inset:0;border:1px solid rgba(255,255,255,.26);border-radius:3px;
+    background:linear-gradient(168deg,rgba(255,255,255,.055),rgba(255,255,255,.012));
+    box-shadow:0 18px 50px rgba(0,0,0,.55),0 0 30px -8px var(--script-glow)}
+  .env-seams{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .env-flap{position:absolute;left:0;right:0;top:0;height:57%;
+    clip-path:polygon(0 0,100% 0,50% 100%);
+    background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.03));
+    transform-origin:50% 0;transform:rotateX(0deg);
+    transition:transform .52s cubic-bezier(.55,.05,.2,1),opacity .5s ease .1s}
+  .gate.open .env-flap{transform:rotateX(-178deg);opacity:.6}
+  .env-seal{position:absolute;left:50%;top:53%;width:32px;height:32px;transform:translate(-50%,-50%);
+    border-radius:50%;display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(circle at 36% 30%,rgba(255,255,255,.55),transparent 58%),var(--accent);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.42),0 0 18px -2px var(--script-glow);
+    transition:opacity .3s ease,transform .3s ease}
+  .env-seal svg{width:17px;height:17px;display:block;opacity:.95}
+  .gate.open .env-seal{opacity:0;transform:translate(-50%,-50%) scale(.8)}
+  .gate-to{display:flex;flex-direction:column;align-items:center;max-width:min(84vw,540px)}
+  .gate-kicker{font-size:10px;letter-spacing:.42em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:7px}
+  .gate-who{font-family:"Great Vibes",cursive;font-size:clamp(34px,3.8vw,46px);line-height:1.14;
+    color:#fff;text-shadow:0 0 24px var(--script-glow);max-width:100%;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .gate-from{margin-top:15px;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;
+    color:var(--ink-dim);max-width:min(80vw,460px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .gate-hint{position:absolute;left:0;right:0;bottom:min(9vh,74px);text-align:center;
+    font-size:10.5px;letter-spacing:.36em;text-transform:uppercase;color:var(--ink-dim);
+    animation:hintPulse 3.6s ease-in-out infinite}
+  @keyframes hintPulse{0%,100%{opacity:.45}50%{opacity:.95}}
+  .gate.gone{opacity:0;transform:scale(1.045);pointer-events:none}
+  body[data-gate="1"] #loading{z-index:40}
+  body.recording .bar{opacity:1!important}
+  body.recording .bar button:not([data-act="video"]){opacity:.35;pointer-events:none}
+
+  /* ---- 封面：美式纸质信封（奶油色纸＋红色火漆＋金色描边），盖在上面那套之上 ---- */
+  .gate{background:radial-gradient(120% 80% at 50% 38%,#1a1210 0%,#0b0708 55%,#050304 100%)}
+  .gate::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
+    background:
+      radial-gradient(3px 3px at 12% 18%,rgba(255,226,170,.75),transparent 60%),
+      radial-gradient(2px 2px at 82% 14%,rgba(255,226,170,.6),transparent 60%),
+      radial-gradient(4px 4px at 70% 78%,rgba(255,200,150,.45),transparent 60%),
+      radial-gradient(2px 2px at 24% 72%,rgba(255,236,200,.6),transparent 60%),
+      radial-gradient(3px 3px at 90% 52%,rgba(255,214,160,.5),transparent 60%),
+      radial-gradient(2px 2px at 8% 46%,rgba(255,236,200,.5),transparent 60%);
+    animation:gateTwinkle 5s ease-in-out infinite}
+  @keyframes gateTwinkle{0%,100%{opacity:.35}50%{opacity:.7}}
+  .gate-halo{opacity:.22;background:radial-gradient(46% 34% at 50% 42%,var(--accent),transparent 72%)}
+  .env{width:min(72vw,300px);filter:drop-shadow(0 26px 40px rgba(0,0,0,.6))}
+  .env-back{border:0;border-radius:6px;
+    background:
+      linear-gradient(0deg,rgba(120,80,40,.07),rgba(120,80,40,0) 40%),
+      repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,rgba(0,0,0,.02) 2px 4px),
+      linear-gradient(170deg,#fbf3e4 0%,#f2e4cb 60%,#e9d6b6 100%);
+    box-shadow:inset 0 0 0 1px rgba(160,120,70,.35),inset 0 0 0 5px #fbf3e4,inset 0 0 0 6px rgba(184,140,70,.55)}
+  .env-seams path{stroke:rgba(140,100,55,.32);stroke-width:.7}
+  .env-flap{height:58%;border-radius:6px 6px 0 0;
+    background:linear-gradient(180deg,#f7ecd8 0%,#ecdcbf 100%);
+    filter:drop-shadow(0 3px 3px rgba(110,70,30,.25))}
+  .env-seal{width:46px;height:46px;top:56%;
+    background:radial-gradient(circle at 35% 30%,#e0505a 0%,#b3202e 45%,#7d1019 100%);
+    border-radius:47% 53% 50% 50% / 52% 48% 52% 48%;
+    box-shadow:0 2px 0 #5e0b12,0 6px 12px rgba(80,10,15,.45),inset 0 0 0 4px rgba(255,255,255,.06),inset 0 0 0 5px rgba(90,10,18,.5)}
+  .env-seal svg{width:20px;height:20px}
+  .env-seal svg path{fill:#f3d48a;opacity:1}
+  .gate-kicker{font-size:11px;letter-spacing:.5em;color:rgba(247,232,205,.72);margin-bottom:4px}
+  .gate-who{font-size:clamp(46px,5vw,60px);color:#fbefd9;padding:.08em .35em;margin:0;overflow:visible;white-space:normal;text-overflow:clip;max-width:min(86vw,560px);
+    text-shadow:0 0 18px rgba(255,214,150,.35),0 2px 0 rgba(0,0,0,.35)}
+  .gate-from{margin-top:10px;font-size:12px;letter-spacing:.32em;color:rgba(247,232,205,.78)}
+  .gate-hint{font-size:11px;letter-spacing:.42em;color:#f3d48a;bottom:min(10vh,84px)}
+  .gate-hint::before{content:"";display:block;width:28px;height:1px;margin:0 auto 12px;background:currentColor;opacity:.5}
+
+  /* ---------- 配乐标签 ---------- */
+  .music{position:fixed;left:22px;bottom:20px;z-index:36;display:none;align-items:center;gap:9px;
+    padding:6px 12px 6px 7px;border:1px solid rgba(255,255,255,.13);border-radius:999px;
+    background:rgba(6,5,7,.42);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    color:var(--ink-dim);font-size:11px;letter-spacing:.04em;max-width:min(64vw,320px)}
+  .music.on{display:flex}
+  .m-toggle{position:relative;flex:0 0 auto;appearance:none;width:21px;height:21px;padding:0;
+    border-radius:50%;border:1px solid rgba(255,255,255,.24);background:transparent;
+    color:var(--ink);font:10px/1 inherit;display:flex;align-items:center;justify-content:center;
+    cursor:pointer;font-family:inherit}
+  .m-toggle.muted{opacity:.5}
+  .m-toggle.muted::after{content:"";position:absolute;left:3px;right:3px;top:50%;height:1px;
+    background:currentColor;transform:rotate(-20deg)}
+  .m-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .m-link{flex:0 0 auto;color:var(--ink-dim);text-decoration:none;font-size:11px;opacity:.75}
+  .m-link:hover{color:#fff;opacity:1}
+
+  /* ---------- 结尾操作条 ---------- */
+  .bar{position:fixed;left:0;right:0;bottom:20px;z-index:35;display:flex;justify-content:center;
+    align-items:center;gap:8px;padding:0 14px;opacity:0;pointer-events:none;
+    transition:opacity .9s ease}
+  .bar.on{opacity:1;pointer-events:auto}
+  .bar.on.dim{opacity:.35}
+  .bar button{appearance:none;border:1px solid rgba(255,255,255,.2);border-radius:999px;
+    background:rgba(6,5,7,.36);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    color:var(--ink);font-family:inherit;font-size:11.5px;letter-spacing:.06em;
+    padding:9px 16px;cursor:pointer;white-space:nowrap;
+    transition:border-color .2s,background .2s,color .2s}
+  .bar button:hover{border-color:rgba(255,255,255,.55);background:rgba(18,15,20,.5);color:#fff}
+  .bar button:disabled{opacity:.45;cursor:default}
+  .bar .narrow{display:none}
+  body.bar-on .blessing{transition:bottom .6s ease}
+  body.bar-on[data-ending="letter"] .blessing{bottom:calc(2.2% + 58px)}
+
+  .toast{position:fixed;left:50%;bottom:84px;z-index:40;transform:translate(-50%,8px);
+    padding:8px 15px;border:1px solid rgba(255,255,255,.2);border-radius:999px;
+    background:rgba(8,6,9,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    color:#fff;font-size:11.5px;letter-spacing:.08em;opacity:0;pointer-events:none;
+    transition:opacity .3s ease,transform .3s ease}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  .tap-hint{position:fixed;left:0;right:0;bottom:66px;z-index:34;text-align:center;
+    font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--ink-dim);
+    opacity:0;transition:opacity .8s ease;pointer-events:none}
+  .tap-hint.on{opacity:.7}
+
+  #loading{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;
+    background:#000;color:rgba(255,255,255,.38);font-size:10px;letter-spacing:.42em;
+    transition:opacity .9s ease}
+  #loading.off{opacity:0;pointer-events:none}
+
+  /* 平板横屏 */
+  @media (min-width: 761px) and (max-width: 1200px) and (min-aspect-ratio: 1/1){
+    .codebox{width:330px}
+    .codename{font-size:10.5px}
+    #code{font-size:12px;line-height:1.85}
+    .blessing{left:60%;top:24%;width:39%}
+    .script{font-size:56px}
+    .cn{margin-top:24px}
+    .cn .line{font-size:18.5px;line-height:2.35}
+    .cn .to{font-size:21px;margin-bottom:10px}
+  }
+  /* 竖屏 / 方屏：树在上，文字堆叠在下 */
+  @media (max-aspect-ratio: 1/1){
+    .codebox{top:12px;left:12px;width:200px;opacity:.8}
+    .codebar{padding-bottom:5px}
+    .codename{font-size:8.5px}
+    #code{font-size:8.8px;line-height:1.66;margin-top:8px}
+    #code .caret{width:4px;height:9px}
+    .blessing{left:9%;right:8%;top:auto;bottom:4%;width:auto}
+    .script{font-size:clamp(34px, 6.6vw, 60px);white-space:nowrap}
+    .cn{margin-top:clamp(12px, 2.4vh, 22px)}
+    .cn .line{font-size:clamp(14px, 1.9vw, 18px);line-height:2.15;letter-spacing:.08em}
+    .cn .to{font-size:clamp(16px, 2.1vw, 21px);margin-bottom:8px}
+    .cn .from{font-size:clamp(11px, 1.4vw, 14px);margin-top:12px}
+    body[data-lang="zh"] .cn .line{font-size:clamp(14px, 1.95vw, 17px);line-height:2.1}
+    body[data-lang="zh"] .cn .to{font-size:clamp(16px, 2.15vw, 20px)}
+    body[data-lang="zh"] .cn .from{font-size:clamp(12px, 1.5vw, 14px)}
+    body[data-ending="letter"] .blessing{left:6%;right:6%;bottom:4.5%;padding:0}
+    body[data-ending="letter"] .script{font-size:clamp(34px, 8vw, 52px)}
+    body[data-ending="letter"] .cn .line{font-size:clamp(14px, 1.9vw, 17px);line-height:2.05}
+    body[data-ending="letter"] .cn .to{font-size:clamp(17px, 2.2vw, 20px)}
+    body[data-ending="letter"] .cn .from{font-size:clamp(12px, 1.4vw, 14px)}
+  }
+  @media (max-aspect-ratio: 1/1) and (min-width: 700px){
+    .script{font-size:60px}
+    .cn .line{font-size:18px}
+    .cn .to{font-size:21px}
+  }
+  /* 手机横屏 / 矮横屏：主体偏左，文字在右 */
+  @media (max-height: 560px) and (min-aspect-ratio: 1/1){
+    .codebox{top:12px;left:12px;width:250px}
+    .codename{font-size:8px}
+    #code{font-size:9.5px;line-height:1.62;margin-top:7px}
+    #code .caret{width:3.5px;height:9px}
+    .blessing{left:59.5%;top:21%;width:39.5%}
+    .script{font-size:34px}
+    .cn{margin-top:12px}
+    .cn .line{font-size:12px;line-height:1.9;letter-spacing:.05em}
+    .cn .to{font-size:13.5px;margin-bottom:6px}
+    .cn .from{font-size:10px;margin-top:10px}
+    body[data-ending="letter"] .blessing{left:44%;right:5%;top:auto;bottom:6%;width:auto;padding:0;text-align:center}
+    body[data-ending="letter"] .script{font-size:30px}
+    body[data-ending="letter"] .cn{margin-top:6px}
+  }
+  /* 竖屏 / 窄屏：操作条上移，文字跟着让位，不许两行 */
+  @media (max-aspect-ratio: 1/1){
+    body.bar-on .blessing{bottom:calc(4% + 76px)}
+    body.bar-on[data-ending="letter"] .blessing{bottom:calc(4.5% + 78px)}
+    .bar{bottom:14px;gap:6px;padding:0 10px}
+    .bar button{font-size:10.5px;padding:8px 11px;letter-spacing:.03em}
+    .bar .wide{display:none}
+    .bar .narrow{display:inline}
+    .music{left:12px;bottom:66px;font-size:10px;padding:5px 10px 5px 6px;max-width:60vw}
+    .m-toggle{width:19px;height:19px}
+    .gate-who{font-size:clamp(42px,12vw,54px)}
+    .toast{bottom:122px;font-size:11px}
+    .tap-hint{bottom:112px;letter-spacing:.26em}
+  }
+  @media (max-aspect-ratio: 1/1) and (max-height: 700px){
+    .env{margin-bottom:24px}
+    .gate-hint{bottom:26px}
+  }
+  /* 窄横屏（平板 / 做卡页预览框）：配乐标签挪到操作条上面，避免挤在一起 */
+  @media (min-aspect-ratio: 1/1) and (max-width: 1120px){
+    .music{bottom:66px}
+    .toast{bottom:124px}
+  }
+</style>
+</head>
+<body data-theme="rose-night" data-lang="en" data-ending="script" data-code="0">
+<canvas id="scene"></canvas>
+
+<div class="codebox" id="codebox">
+  <div class="codebar"><span class="codename">noel.js</span></div>
+  <pre id="code"></pre>
+</div>
+
+<div class="blessing">
+  <div class="script" id="scriptLine" aria-label="Merry Christmas"></div>
+  <div class="cn" id="cnBlock"></div>
+</div>
+
+<div class="music" id="music">
+  <button class="m-toggle" id="mToggle" type="button" aria-label="Music on or off" aria-pressed="true">&#9834;</button>
+  <span class="m-name" id="mName"></span>
+  <a class="m-link" id="mLink" href="#" target="_blank" rel="noopener" aria-label="Listen on Apple Music">&#8599;</a>
+</div>
+
+<div class="bar" id="bar">
+  <button type="button" data-act="replay">Replay</button>
+  <button type="button" data-act="reply">Reply</button>
+  <button type="button" data-act="make"><span class="wide">Make your own</span><span class="narrow">Make</span></button>
+  <button type="button" data-act="save"><span class="wide">Save image</span><span class="narrow">Save</span></button>
+  <button type="button" data-act="video"><span class="wide">Save video</span><span class="narrow">Video</span></button>
+  <button type="button" data-act="share">Share</button>
+</div>
+
+<div class="gate" id="gate" role="button" tabindex="0" aria-label="Open the card">
+  <div class="gate-halo"></div>
+  <div class="gate-inner">
+    <div class="env" aria-hidden="true">
+      <div class="env-back"></div>
+      <svg class="env-seams" viewBox="0 0 100 64" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M1 63 L50 35 L99 63" fill="none" stroke="rgba(255,255,255,.11)" stroke-width=".55" />
+      </svg>
+      <div class="env-flap"></div>
+      <div class="env-seal">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 1.6 14.1 9.9 22.4 12 14.1 14.1 12 22.4 9.9 14.1 1.6 12 9.9 9.9Z" fill="#fff" opacity=".82"/>
+        </svg>
+      </div>
+    </div>
+    <div class="gate-to">
+      <span class="gate-kicker" id="gateKicker">To</span>
+      <span class="gate-who" id="gateTo"></span>
+    </div>
+    <div class="gate-from" id="gateFrom"></div>
+  </div>
+  <div class="gate-hint">Tap to open</div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<div class="tap-hint" id="tapHint">Tap anywhere</div>
+
+<div id="loading">MERRY &nbsp; CHRISTMAS</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

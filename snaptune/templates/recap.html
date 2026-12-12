@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Your soundtrack · Snaptune{% endblock %}
+{% block body_class %}page recap-page{% endblock %}
+{% block content %}
+{% if not enough %}
+<main class="notice">
+  <h1>Your recap needs a few more moments</h1>
+  <p>Add {{ need }} more photo{% if need != 1 %}s{% endif %} and your soundtrack will show up here.</p>
+  <p class="notice-actions"><a class="primary small" href="{{ upload_url }}">Add a photo</a> <a class="ghost" href="/j/{{ token }}">Back to your moments</a></p>
+</main>
+{% else %}
+<div class="backdrop" style="background-image: url('{{ moments[0].img_url }}');" aria-hidden="true"></div>
+<main class="recap" style="--accent: {{ accent }};">
+  <section class="slide">
+    <p class="eyebrow">Snaptune recap{% if stats.span %} · {{ stats.span }}{% endif %}</p>
+    <h1 class="mega">Your<br>soundtrack</h1>
+    <p class="lead">{{ stats.count }} moments. {{ stats.count }} songs.</p>
+    <p class="hint">Scroll</p>
+  </section>
+
+  <section class="slide">
+    <p class="eyebrow">Your mood was mostly</p>
+    <h2 class="mega cap">{{ stats.top_mood }}</h2>
+    <div class="mosaic n{{ stats.mood_moments | length }}">
+      {% for m in stats.mood_moments %}<img src="{{ m.img_url }}" alt="{{ m.caption }}" loading="lazy">{% endfor %}
+    </div>
+    <p class="lead">{{ stats.mood_count }} of {{ stats.count }} moments.</p>
+  </section>
+
+  <section class="slide">
+    {% if stats.top_artist %}
+    <p class="eyebrow">You kept coming back to</p>
+    <h2 class="mega">{{ stats.top_artist }}</h2>
+    <p class="lead">{{ stats.top_artist_count }} of your songs.</p>
+    {% else %}
+    <p class="eyebrow">On repeat</p>
+    <h2 class="mega">Three songs that set the tone</h2>
+    {% endif %}
+    <div class="tracks">
+      {% for s in stats.top_songs %}
+      <div class="row" data-preview="{{ s.preview_url }}">
+        <span class="row-num">{{ loop.index }}</span>
+        <img class="row-art" src="{{ s.artwork_url }}" alt="" width="44" height="44" loading="lazy">
+        <div class="track"><p class="row-name">{{ s.title | clean_title }}</p><p class="row-artist">{{ s.artist }}</p></div>
+        <button class="mini-play" type="button" aria-label="Play preview">
+          <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.4v13.2L19 12z"/></svg>
+          <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.6 5h3.2v14H7.6zM13.2 5h3.2v14h-3.2z"/></svg>
+        </button>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="slide top">
+    <p class="eyebrow">The full tracklist</p>
+    <div class="tracks scroll">
+      {% for m in moments %}
+      <div class="row" data-preview="{{ m.song.preview_url }}">
+        <a href="/m/{{ m.id }}"><img class="row-art" src="{{ m.img_url }}" alt="" width="44" height="44" loading="lazy"></a>
+        <div class="track"><p class="row-name">{{ m.song.title | clean_title }}</p><p class="row-artist">{{ m.song.artist }}</p></div>
+        <button class="mini-play" type="button" aria-label="Play preview">
+          <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.4v13.2L19 12z"/></svg>
+          <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.6 5h3.2v14H7.6zM13.2 5h3.2v14h-3.2z"/></svg>
+        </button>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="slide" id="recap-share" data-poster="/j/{{ token }}/recap.png">
+    <p class="eyebrow">Post your soundtrack</p>
+    <img class="recap-poster" src="/j/{{ token }}/recap.png" alt="Your recap poster" loading="lazy" width="216" height="384">
+    <div class="share-row center">
+      <button class="primary small" id="recap-share-btn" type="button">Share</button>
+      <a class="ghost" href="/j/{{ token }}/recap.png?dl=1" download id="recap-save">Save poster</a>
+    </div>
+    <p class="fine">The poster doesn't include a link to your journal.</p>
+    <a class="toplink" href="/j/{{ token }}">Back to your moments</a>
+  </section>
+</main>
+{% endif %}
+{% endblock %}
+{% block scripts %}<script src="/static/player.js?v=5"></script><script src="/static/share.js?v=7"></script>{% endblock %}

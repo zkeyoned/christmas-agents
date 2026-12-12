@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block head %}
+<meta property="og:type" content="music.song">
+<meta property="og:title" content="This photo sounds like “{{ song.title | clean_title }}” by {{ song.artist }}">
+<meta property="og:description" content="{{ moment.caption }} What does your photo sound like?">
+<meta property="og:image" content="{{ og_image }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="{{ page_url }}">
+<meta name="twitter:title" content="This photo sounds like “{{ song.title | clean_title }}” by {{ song.artist }}">
+<meta name="twitter:description" content="{{ moment.caption }} What does your photo sound like?">
+<meta name="twitter:image" content="{{ og_image }}">
+{% endblock %}
+{% block body_class %}page moment-page{% if moment.xmas %} is-xmas{% endif %}{% endblock %}
+{% block content %}
+<div class="backdrop" style="background-image: url('{{ moment.img_url }}');" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="wordmark" href="/">Snaptune</a>
+  {% if is_owner %}<a class="toplink" href="{{ journal_url }}">Your moments</a>{% else %}<a class="toplink" href="/">Try yours</a>{% endif %}
+</header>
+
+<main class="moment" style="--accent: {{ accent }};" data-id="{{ moment.id }}" data-url="{{ page_url }}"
+      data-title="This photo sounds like “{{ song.title | clean_title }}” by {{ song.artist }}">
+  <figure class="photo">
+    <img src="{{ moment.img_url }}" alt="{{ moment.caption }}">
+    {% if moment.xmas %}<figcaption class="tag">Christmas mode</figcaption>{% endif %}
+  </figure>
+
+  <p class="caption">{{ moment.caption }}</p>
+
+  <p class="eyebrow">This moment sounds like</p>
+
+  <section class="player" data-preview="{{ song.preview_url }}">
+    <div class="disc"><img class="art" src="{{ song.artwork_url }}" alt="" width="72" height="72"></div>
+    <div class="track">
+      <p class="name">{{ song.title | clean_title }}</p>
+      <p class="artist">{{ song.artist }}</p>
+    </div>
+    <button class="play" type="button" aria-label="Play 30-second preview">
+      <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.4v13.2L19 12z"/></svg>
+      <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.6 5h3.2v14H7.6zM13.2 5h3.2v14h-3.2z"/></svg>
+    </button>
+    <div class="progress" aria-hidden="true"><span></span></div>
+  </section>
+
+  {% if moment.why %}<p class="why">{{ moment.why }}</p>{% endif %}
+
+  <nav class="links" aria-label="Listen to the full song">
+    <a href="{{ song.apple_url }}" target="_blank" rel="noopener">Apple Music</a>
+    <a href="{{ song.spotify_url }}" target="_blank" rel="noopener">Spotify</a>
+    <a href="{{ song.youtube_url }}" target="_blank" rel="noopener">YouTube</a>
+  </nav>
+
+  <section class="share" aria-label="Share this moment">
+    <a class="poster-thumb is-loading" id="poster-link" href="/m/{{ moment.id }}/poster.png?fmt=story" target="_blank" rel="noopener" style="--ph: url('{{ moment.img_url }}');">
+      <img id="poster-img" src="/m/{{ moment.id }}/poster.png?fmt=story" alt="Poster preview" width="108" height="192" onload="this.parentNode.classList.remove('is-loading')" onerror="this.style.opacity=0">
+    </a>
+    <div class="share-body">
+      <p class="eyebrow">Post it</p>
+      <button class="primary" id="share" type="button">Share</button>
+      <div class="share-row">
+        <a class="ghost" id="save" href="/m/{{ moment.id }}/poster.png?fmt=story&dl=1" download>Save poster</a>
+        <button class="ghost" id="copy" type="button">Copy link</button>
+      </div>
+      <div class="seg" role="group" aria-label="Poster size">
+        <button type="button" data-fmt="story" aria-pressed="true">Story 9:16</button>
+        <button type="button" data-fmt="square" aria-pressed="false">Square 1:1</button>
+      </div>
+    </div>
+  </section>
+
+  {% if alternatives %}
+  <section class="alts">
+    <p class="eyebrow">Also fits</p>
+    {% for alt in alternatives %}
+    <div class="row" data-preview="{{ alt.preview_url }}">
+      <img class="row-art" src="{{ alt.artwork_url }}" alt="" width="44" height="44" loading="lazy">
+      <div class="track">
+        <p class="row-name">{{ alt.title | clean_title }}</p>
+        <p class="row-artist">{{ alt.artist }}</p>
+      </div>
+      {% if is_owner %}<button class="use" type="button" data-index="{{ loop.index0 }}">Use this one</button>{% endif %}
+      <button class="mini-play" type="button" aria-label="Play preview">
+        <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.4v13.2L19 12z"/></svg>
+        <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.6 5h3.2v14H7.6zM13.2 5h3.2v14h-3.2z"/></svg>
+      </button>
+    </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if is_owner %}
+  <section class="owner-tools">
+    <button class="ghost wide" id="another" type="button">Try another song</button>
+    {% if card_url %}<a class="ghost wide" href="{{ card_url }}" target="_blank" rel="noopener">Send as a Christmas card</a>{% endif %}
+  </section>
+  {% else %}
+  <section class="invite">
+    <h2>What does your photo sound like?</h2>
+    <p>Drop in any photo. Get the one song that fits it. Takes ten seconds.</p>
+    <a class="primary" href="/">Try it with your photo</a>
+    {% if total %}<p class="tally">{{ "{:,}".format(total) }} moments scored so far</p>{% endif %}
+  </section>
+  {% endif %}
+
+  <footer class="foot">
+    <time datetime="{{ moment.created_at }}">{{ moment.created_at | human_date }}</time>
+    <span>Made with Snaptune</span>
+  </footer>
+</main>
+{% endblock %}
+{% block scripts %}<script src="/static/player.js?v=5"></script><script src="/static/share.js?v=7"></script>{% endblock %}

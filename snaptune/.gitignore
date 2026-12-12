@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+data/
+screens/
+samples/*.jpg
+.env
+.pytest_cache/

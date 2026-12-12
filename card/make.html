@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<link rel="icon" href="data:," />
+<title>Make a Christmas tree card</title>
+<!-- SITE_BASE：换域名时改这两行与 c/config.js 里的 SITE_BASE（默认 https://noel.zkeyoned.com） -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Make your own Christmas card" />
+<meta property="og:description" content="Pick a look, write a few words, send the link. A particle tree grows for whoever opens it." />
+<meta property="og:url" content="https://noel.zkeyoned.com/make.html" />
+<meta property="og:image" content="https://noel.zkeyoned.com/og.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://noel.zkeyoned.com/og.jpg" />
+<style>
+  :root{
+    --bg:#0a0a0b;
+    --ink:#ececec;
+    --mute:#8b8b90;
+    --line:rgba(255,255,255,.11);
+    --line-strong:rgba(255,255,255,.26);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;
+    display:flex;flex-direction:column;min-height:100%;
+  }
+  header{padding:24px 34px 14px;border-bottom:1px solid var(--line)}
+  .brand{font-size:13px;letter-spacing:.34em;color:#fff;text-transform:uppercase}
+  .lede{margin:10px 0 0;font-size:12.5px;line-height:1.7;color:var(--mute);max-width:52ch}
+  main{flex:1;display:grid;grid-template-columns:minmax(330px,430px) 1fr;min-height:0}
+  .form{padding:6px 34px 26px;border-right:1px solid var(--line);overflow:auto}
+  .row{padding:14px 0;border-bottom:1px solid var(--line)}
+  .row:last-child{border-bottom:0}
+  .lab{display:block;font-size:10.5px;letter-spacing:.22em;color:var(--mute);text-transform:uppercase}
+  input[type=text],textarea{
+    display:block;width:100%;margin-top:10px;padding:4px 0 7px;
+    background:transparent;border:0;border-bottom:1px solid var(--line-strong);
+    color:#fff;font-size:15px;font-family:inherit;letter-spacing:.02em;outline:none;resize:vertical;
+  }
+  input[type=text]:focus,textarea:focus{border-bottom-color:#fff}
+  textarea{min-height:96px;line-height:1.8;font-size:14px}
+  .hint{margin-top:8px;font-size:11px;line-height:1.6;color:var(--mute)}
+
+  .looks{display:flex;flex-wrap:wrap;gap:8px;padding:2px 0;margin-top:12px}
+  .look{flex:0 0 auto;appearance:none;background:transparent;border:1px solid var(--line);border-radius:2px;
+    padding:9px 12px;cursor:pointer;font-family:inherit;color:var(--mute);
+    display:flex;align-items:center;gap:8px}
+  .look .dot{width:9px;height:9px;border-radius:50%;display:block}
+  .look .nm{font-size:11.5px;white-space:nowrap}
+  .look:hover{color:#fff;border-color:var(--line-strong)}
+  .look.surprise{border-style:dashed}
+
+  .themes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+  .theme{
+    appearance:none;background:transparent;border:1px solid var(--line);border-radius:2px;
+    padding:10px 6px 8px;cursor:pointer;color:var(--mute);font-family:inherit;
+    display:flex;flex-direction:column;align-items:center;gap:8px;
+  }
+  .theme .sw{width:26px;height:26px;border-radius:50%;display:block;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+  .theme .nm{font-size:10.5px;letter-spacing:.02em;line-height:1.35;text-align:center;min-height:2.7em}
+  .theme[aria-pressed="true"]{border-color:#fff;color:#fff}
+  .seg{display:flex;flex-wrap:wrap;gap:0;margin-top:12px;border:1px solid var(--line);width:fit-content}
+  .seg button{
+    appearance:none;background:transparent;border:0;border-right:1px solid var(--line);
+    padding:9px 14px;color:var(--mute);font-size:12px;font-family:inherit;letter-spacing:.04em;cursor:pointer;
+  }
+  .seg button:last-child{border-right:0}
+  .seg button[aria-pressed="true"]{color:#fff;background:rgba(255,255,255,.07)}
+  .switches{display:flex;flex-wrap:wrap;gap:22px;margin-top:12px}
+  .switch{display:flex;align-items:center;gap:9px;font-size:12.5px;color:var(--mute);cursor:pointer}
+  .switch input{appearance:none;width:30px;height:16px;border:1px solid var(--line-strong);border-radius:9px;position:relative;cursor:pointer;transition:border-color .18s}
+  .switch input::after{content:"";position:absolute;top:2px;left:2px;width:10px;height:10px;border-radius:50%;background:var(--mute);transition:transform .18s,background .18s}
+  .switch input:checked{border-color:#fff}
+  .switch input:checked::after{transform:translateX(14px);background:#fff}
+  .switch input:checked + span{color:#fff}
+
+  .tpl{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .tpl button{appearance:none;background:transparent;border:1px solid var(--line);border-radius:999px;
+    color:var(--mute);font-size:11px;letter-spacing:.04em;padding:6px 11px;cursor:pointer;font-family:inherit}
+  .tpl button:hover{color:#fff;border-color:var(--line-strong)}
+
+  .songs{margin-top:10px;border-top:1px solid var(--line)}
+  .song{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
+  .song-pick{flex:1;min-width:0;appearance:none;background:transparent;border:0;text-align:left;
+    color:var(--mute);font-family:inherit;font-size:12.5px;line-height:1.5;padding:10px 0;cursor:pointer;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .song-pick[aria-pressed="true"]{color:#fff}
+  .song-play{flex:0 0 auto;appearance:none;background:transparent;border:1px solid var(--line);border-radius:2px;
+    color:var(--mute);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;
+    padding:4px 8px;cursor:pointer;font-family:inherit}
+  .song-play:hover{color:#fff;border-color:var(--line-strong)}
+  .song-play.on{color:#fff;border-color:#fff}
+
+  .preview{padding:20px 24px 18px;display:flex;flex-direction:column;min-height:0}
+  .preview .cap{font-size:10.5px;letter-spacing:.22em;color:var(--mute);text-transform:uppercase;margin-bottom:12px}
+  iframe{width:100%;aspect-ratio:16/10;flex:0 0 auto;border:1px solid var(--line);background:#000}
+
+  footer{border-top:1px solid var(--line);padding:16px 34px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  footer input{
+    flex:1;min-width:220px;background:transparent;border:1px solid var(--line);
+    color:#cfcfd4;font-size:12px;padding:11px 12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;outline:none;
+  }
+  footer button{
+    appearance:none;background:transparent;border:1px solid var(--line-strong);color:#fff;
+    padding:11px 18px;font-size:12px;letter-spacing:.1em;font-family:inherit;cursor:pointer;border-radius:2px;
+  }
+  footer button:hover{border-color:#fff}
+  footer button:disabled{opacity:.4;cursor:default}
+  .qr{display:flex;align-items:center;gap:10px;padding-left:4px}
+  #qr{width:86px;height:86px;display:block;background:#fff;border-radius:1px}
+  .qr .cap{font-size:9.5px;letter-spacing:.18em;color:var(--mute);text-transform:uppercase;line-height:1.6;max-width:64px}
+  .noqr{font-size:10.5px;color:var(--mute);line-height:1.5;max-width:150px}
+
+  @media (max-width: 860px){
+    html,body{height:auto;min-height:100%}
+    main{display:block}
+    .form{border-right:0;border-bottom:1px solid var(--line);padding:6px 20px 22px}
+    .preview{padding:18px 20px 16px}
+    iframe{aspect-ratio:9/16}
+    header{padding:22px 20px 16px}
+    footer{padding:14px 20px 18px}
+    .themes{grid-template-columns:repeat(4,1fr);gap:6px}
+    .theme .nm{font-size:9.5px}
+    footer input{min-width:0;width:100%}
+    .qr{padding-left:0}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Merry Christmas · Card maker</div>
+  <p class="lede">Start from a look, or build it yourself. The right side refreshes half a second after each change; the link at the bottom is ready to send.</p>
+</header>
+
+<main>
+  <section class="form">
+    <div class="row">
+      <span class="lab">Start from a look</span>
+      <div class="looks" id="looks"></div>
+    </div>
+
+    <div class="row">
+      <label class="lab" for="to">To</label>
+      <input id="to" type="text" maxlength="30" placeholder="my dearest" autocomplete="off" />
+      <div class="hint">Up to 30 characters. Shown as “To …”.</div>
+    </div>
+
+    <div class="row">
+      <label class="lab" for="msg">Message</label>
+      <textarea id="msg" rows="4" placeholder="may this winter be gentle with you —&#10;warm lights, cozy nights,&#10;and me, right here, always."></textarea>
+      <div class="tpl" id="tpl">
+        <button type="button" data-t="family">Family</button>
+        <button type="button" data-t="friend">Friend</button>
+        <button type="button" data-t="partner">Partner</button>
+        <button type="button" data-t="teammate">Teammate</button>
+        <button type="button" data-t="teacher">Teacher</button>
+      </div>
+      <div class="hint">Tap a tag for a starting point, then edit. One line per sentence, up to 6 lines of 60 characters. Leave empty for the default greeting. Chinese text switches to a serif typeface automatically.</div>
+    </div>
+
+    <div class="row">
+      <label class="lab" for="from">From</label>
+      <input id="from" type="text" maxlength="30" placeholder="Me" autocomplete="off" />
+    </div>
+
+    <div class="row">
+      <span class="lab">Theme</span>
+      <div class="themes" id="themes"></div>
+    </div>
+
+    <div class="row">
+      <span class="lab">Music</span>
+      <div class="songs" id="songs"></div>
+      <div class="hint">30-second previews from Apple Music, played only after the card is opened. The card works without sound if a preview can't be fetched.</div>
+    </div>
+
+    <div class="row">
+      <span class="lab">Tree topper</span>
+      <div class="seg" id="segTop">
+        <button type="button" data-v="" aria-pressed="true">Theme default</button>
+        <button type="button" data-v="heart">Heart</button>
+        <button type="button" data-v="star">Star</button>
+      </div>
+    </div>
+
+    <div class="row">
+      <span class="lab">Snow</span>
+      <div class="seg" id="segSnow">
+        <button type="button" data-v="" aria-pressed="true">Theme default</button>
+        <button type="button" data-v="none">None</button>
+        <button type="button" data-v="light">Light</button>
+        <button type="button" data-v="heavy">Heavy</button>
+      </div>
+    </div>
+
+    <div class="row">
+      <span class="lab">Ending layout</span>
+      <div class="seg" id="segEnding">
+        <button type="button" data-v="script" aria-pressed="true">Script, right</button>
+        <button type="button" data-v="letter">Letter, centered</button>
+      </div>
+    </div>
+
+    <div class="row">
+      <span class="lab">Extras</span>
+      <div class="switches">
+        <label class="switch"><input type="checkbox" id="gate" checked /><span>Envelope cover</span></label>
+        <label class="switch"><input type="checkbox" id="meteors" checked /><span>Meteors</span></label>
+        <label class="switch"><input type="checkbox" id="ribbon" checked /><span>Ribbon</span></label>
+        <label class="switch"><input type="checkbox" id="code" /><span>Code panel (top left)</span></label>
+      </div>
+      <div class="hint">The cover asks the reader to tap before the tree starts growing.</div>
+    </div>
+  </section>
+
+  <section class="preview">
+    <div class="cap">Preview</div>
+    <iframe id="pv" title="Card preview"></iframe>
+  </section>
+</main>
+
+<footer>
+  <input id="link" readonly aria-label="Card link" />
+  <button id="copy" type="button">Copy link</button>
+  <button id="open" type="button">Open</button>
+  <button id="share" type="button">Share</button>
+  <div class="qr">
+    <canvas id="qr" width="172" height="172" aria-label="QR code for the card link"></canvas>
+    <div class="cap">Scan to<br />send</div>
+  </div>
+</footer>
+
+<script src="./vendor/qrcode.js"></script>
+<script type="module">
+import { THEMES, THEME_IDS, MUSIC_PRESETS, LIMITS, truncateChars, encode } from "./c/config.js";
+import { lookupTrack } from "./c/itunes.js";
+
+/* ---------------- 状态 ---------------- */
+const state = {
+  theme: "rose-night",
+  to: "",
+  msg: "",
+  from: "",
+  top: "",
+  snow: "",
+  ending: "script",
+  meteors: true,
+  ribbon: true,
+  code: false,
+  gate: true,
+  music: "",
+};
+
+const base = location.href.split("?")[0].split("#")[0].replace(/make\.html$/, "");
+const pv = document.getElementById("pv");
+const linkOut = document.getElementById("link");
+const copyBtn = document.getElementById("copy");
+
+/* ---------------- 8 套现成搭配 ---------------- */
+const LOOKS = [
+  { name: "Rose Eve", theme: "rose-night", top: "heart", snow: "light", ending: "script", music: "classic" },
+  { name: "Quiet Snow", theme: "silver-snow", top: "star", snow: "heavy", ending: "letter", music: "quiet" },
+  { name: "Warm Hearth", theme: "golden-hearth", top: "star", snow: "light", ending: "script", music: "jazz" },
+  { name: "Aurora Night", theme: "aurora-ice", top: "star", snow: "heavy", ending: "script", music: "choir" },
+  { name: "Emerald Letter", theme: "emerald-velvet", top: "star", snow: "light", ending: "letter", music: "quiet" },
+  { name: "Candy Cane", theme: "candy-cane", top: "star", snow: "light", ending: "script", music: "pop" },
+  { name: "Midnight Gold", theme: "midnight-gold", top: "star", snow: "light", ending: "letter", music: "jazz" },
+  { name: "Gingerbread", theme: "gingerbread", top: "heart", snow: "heavy", ending: "script", music: "choir" },
+];
+
+/* ---------------- 祝福语模板（每类 3 段轮换） ---------------- */
+const TEMPLATES = {
+  family: [
+    ["another year of you putting up with me —", "thank you for that.", "wishing you a warm kitchen and a slow morning."],
+    ["you always keep a light on.", "this year I noticed.", "merry christmas, and sleep in tomorrow."],
+    ["I know I call too little.", "so here is a whole tree.", "home is wherever you are."],
+  ],
+  friend: [
+    ["you still owe me that coffee.", "until then, take this tree", "and a very good year ahead."],
+    ["we survived the year.", "mostly thanks to you.", "merry christmas, troublemaker."],
+    ["no big speech this time.", "just: I'm glad you exist.", "see you in January."],
+  ],
+  partner: [
+    ["I made you a whole tree.", "I hope it's the right size.", "come home soon."],
+    ["the quiet parts of the year", "were my favourite parts.", "all of them were with you."],
+    ["you get the last of my energy", "and the first of my mornings.", "merry christmas, you."],
+  ],
+  teammate: [
+    ["we shipped a lot this year.", "now go be offline for a week.", "merry christmas."],
+    ["thank you for the reviews,", "the patience, and the snacks.", "next year, fewer meetings."],
+    ["you made the hard weeks lighter.", "that's a real skill.", "rest well, see you Monday."],
+  ],
+  teacher: [
+    ["thank you for the patience this term.", "I will try to be a better student", "next year."],
+    ["your class was the calmest hour", "of a loud semester.", "wishing you a quiet holiday."],
+    ["I still quote that one lecture.", "thank you for it.", "have a gentle christmas."],
+  ],
+};
+
+const TOP_VALUES = ["", "heart", "star"];
+const SNOW_VALUES = ["", "none", "light", "heavy"];
+const ENDING_VALUES = ["script", "letter"];
+
+/* ---------------- 预填查询参数（同样走校验） ---------------- */
+const qs = new URLSearchParams(location.search);
+function cleanText(v, max) {
+  if (typeof v !== "string") return "";
+  const s = truncateChars(v.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f\u200b-\u200f\u2028\u2029]/g, "").trim(), max);
+  return s;
+}
+if (THEME_IDS.includes(qs.get("theme"))) state.theme = qs.get("theme");
+if (TOP_VALUES.includes(qs.get("top"))) state.top = qs.get("top");
+if (SNOW_VALUES.includes(qs.get("snow"))) state.snow = qs.get("snow");
+if (ENDING_VALUES.includes(qs.get("ending"))) state.ending = qs.get("ending");
+const qMusic = qs.get("music");
+if (qMusic && (Object.prototype.hasOwnProperty.call(MUSIC_PRESETS, qMusic) || /^id:\d{1,12}$/.test(qMusic))) {
+  state.music = qMusic;
+}
+const qTo = cleanText(qs.get("to"), LIMITS.to);
+const qFrom = cleanText(qs.get("from"), LIMITS.from);
+const qMsg = (qs.get("msg") || "")
+  .split("|")
+  .map((s) => cleanText(s, LIMITS.line))
+  .filter(Boolean)
+  .slice(0, LIMITS.lines);
+if (qTo) state.to = qTo;
+if (qFrom) state.from = qFrom;
+if (qMsg.length) state.msg = qMsg.join("\n");
+
+/* ---------------- 生成配置 / 链接 ---------------- */
+function buildCfg() {
+  const cfg = {
+    theme: state.theme,
+    ending: state.ending,
+    meteors: state.meteors,
+    ribbon: state.ribbon,
+    code: state.code,
+    gate: state.gate,
+  };
+  if (state.to.trim()) cfg.to = state.to;
+  if (state.from.trim()) cfg.from = state.from;
+  const lines = state.msg.split("\n").map((s) => s.trim()).filter(Boolean);
+  if (lines.length) cfg.msg = lines;
+  if (state.top) cfg.top = state.top;
+  if (state.snow) cfg.snow = state.snow;
+  if (state.music) cfg.music = state.music;
+  return cfg;
+}
+
+let timer = 0;
+let lastLink = "";
+function refresh() {
+  const cfg = buildCfg();
+  const hash = encode(cfg);
+  lastLink = base + "c/#" + hash;
+  linkOut.value = lastLink;
+  drawQR(lastLink);
+  clearTimeout(timer);
+  timer = setTimeout(() => {
+    // 加一个 p= 参数，保证只改 hash 时 iframe 也会重新加载
+    pv.src = base + "c/?seek=40&freeze=1&preview=1&p=" + Date.now() + "#" + hash;
+  }, 400);
+}
+
+/* ---------------- 二维码 ---------------- */
+function drawQR(url) {
+  const cv = document.getElementById("qr");
+  const ctx = cv.getContext("2d");
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, cv.width, cv.height);
+  if (typeof qrcode !== "function") return;
+  try {
+    const qr = qrcode(0, "M");
+    qr.addData(url);
+    qr.make();
+    const n = qr.getModuleCount();
+    const margin = 2;
+    const cell = Math.max(1, Math.floor(cv.width / (n + margin * 2)));
+    const size = cell * n;
+    const off = Math.floor((cv.width - size) / 2);
+    ctx.fillStyle = "#0a0a0b";
+    for (let r = 0; r < n; r++) {
+      for (let c = 0; c < n; c++) {
+        if (qr.isDark(r, c)) ctx.fillRect(off + c * cell, off + r * cell, cell, cell);
+      }
+    }
+  } catch (err) {
+    ctx.fillStyle = "#8b8b90";
+    ctx.font = "10px sans-serif";
+    ctx.fillText("Link too long", 8, cv.height / 2);
+  }
+}
+
+/* ---------------- 主题按钮 ---------------- */
+const themesEl = document.getElementById("themes");
+THEME_IDS.forEach((id) => {
+  const t = THEMES[id];
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "theme";
+  b.dataset.id = id;
+  b.setAttribute("aria-pressed", id === state.theme ? "true" : "false");
+  const sw = document.createElement("span");
+  sw.className = "sw";
+  sw.style.background = t.tree[2];
+  sw.style.boxShadow = `inset 0 0 0 1px rgba(255,255,255,.18), inset 0 -11px 0 ${t.ribbon[2]}`;
+  const nm = document.createElement("span");
+  nm.className = "nm";
+  nm.textContent = t.name;
+  b.append(sw, nm);
+  b.addEventListener("click", () => {
+    state.theme = id;
+    syncThemes();
+    refresh();
+  });
+  themesEl.appendChild(b);
+});
+
+function syncThemes() {
+  themesEl.querySelectorAll(".theme").forEach((x) => {
+    x.setAttribute("aria-pressed", x.dataset.id === state.theme ? "true" : "false");
+  });
+}
+
+/* ---------------- 8 套搭配 ---------------- */
+const looksEl = document.getElementById("looks");
+LOOKS.forEach((look) => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "look";
+  const dot = document.createElement("span");
+  dot.className = "dot";
+  dot.style.background = THEMES[look.theme].tree[3];
+  const nm = document.createElement("span");
+  nm.className = "nm";
+  nm.textContent = look.name;
+  b.append(dot, nm);
+  b.addEventListener("click", () => applyLook(look));
+  looksEl.appendChild(b);
+});
+const surprise = document.createElement("button");
+surprise.type = "button";
+surprise.className = "look surprise";
+{
+  const nm = document.createElement("span");
+  nm.className = "nm";
+  nm.textContent = "Surprise me";
+  surprise.appendChild(nm);
+}
+surprise.addEventListener("click", () => {
+  const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+  applyLook({
+    theme: pick(THEME_IDS),
+    top: pick(["heart", "star"]),
+    snow: pick(["none", "light", "heavy"]),
+    ending: pick(["script", "letter"]),
+    music: pick(["", ...Object.keys(MUSIC_PRESETS)]),
+  });
+});
+looksEl.appendChild(surprise);
+
+function applyLook(look) {
+  state.theme = look.theme;
+  state.top = look.top || "";
+  state.snow = look.snow || "";
+  state.ending = look.ending || "script";
+  state.music = look.music || "";
+  state.gate = true;
+  document.getElementById("gate").checked = true;
+  syncThemes();
+  syncSegs();
+  syncSongs();
+  refresh();
+}
+
+/* ---------------- 分段按钮 ---------------- */
+function syncSegs() {
+  [
+    ["segTop", state.top],
+    ["segSnow", state.snow],
+    ["segEnding", state.ending],
+  ].forEach(([id, v]) => {
+    document
+      .getElementById(id)
+      .querySelectorAll("button")
+      .forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === String(v) ? "true" : "false"));
+  });
+}
+
+function bindSeg(id, key) {
+  const box = document.getElementById(id);
+  box.addEventListener("click", (e) => {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    state[key] = btn.dataset.v;
+    syncSegs();
+    refresh();
+  });
+}
+bindSeg("segTop", "top");
+bindSeg("segSnow", "snow");
+bindSeg("segEnding", "ending");
+
+/* ---------------- 输入框 ---------------- */
+function bindInput(id, key) {
+  const el = document.getElementById(id);
+  el.addEventListener("input", () => {
+    state[key] = el.value;
+    refresh();
+  });
+}
+bindInput("to", "to");
+bindInput("msg", "msg");
+bindInput("from", "from");
+
+document.getElementById("to").value = state.to;
+document.getElementById("from").value = state.from;
+document.getElementById("msg").value = state.msg;
+
+["gate", "meteors", "ribbon", "code"].forEach((id) => {
+  const el = document.getElementById(id);
+  el.checked = state[id];
+  el.addEventListener("change", () => {
+    state[id] = el.checked;
+    refresh();
+  });
+});
+
+/* ---------------- 祝福语模板 ---------------- */
+let tplRound = {};
+document.getElementById("tpl").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-t]");
+  if (!b) return;
+  const key = b.dataset.t;
+  const list = TEMPLATES[key];
+  tplRound[key] = ((tplRound[key] || 0) + 1) % list.length;
+  const text = list[tplRound[key]].join("\n");
+  const area = document.getElementById("msg");
+  area.value = text;
+  state.msg = text;
+  refresh();
+});
+
+/* ---------------- 配乐 ---------------- */
+const songsEl = document.getElementById("songs");
+const previewAudio = new Audio();
+let previewing = "";
+
+function musicRow(key, label) {
+  const row = document.createElement("div");
+  row.className = "song";
+  const pick = document.createElement("button");
+  pick.type = "button";
+  pick.className = "song-pick";
+  pick.textContent = label;
+  pick.dataset.key = key;
+  pick.setAttribute("aria-pressed", state.music === key ? "true" : "false");
+  pick.addEventListener("click", () => {
+    state.music = key;
+    syncSongs();
+    refresh();
+  });
+  row.appendChild(pick);
+  if (key) {
+    const play = document.createElement("button");
+    play.type = "button";
+    play.className = "song-play";
+    play.dataset.play = key;
+    play.textContent = "Play";
+    play.addEventListener("click", () => togglePreview(key, play));
+    row.appendChild(play);
+  }
+  return row;
+}
+
+songsEl.appendChild(musicRow("", "No music"));
+Object.entries(MUSIC_PRESETS).forEach(([key, song]) => {
+  songsEl.appendChild(musicRow(key, `${song.name} — ${song.artist}`));
+});
+
+function syncSongs() {
+  songsEl.querySelectorAll(".song-pick").forEach((b) => {
+    b.setAttribute("aria-pressed", b.dataset.key === state.music ? "true" : "false");
+  });
+}
+
+async function togglePreview(key, btn) {
+  if (previewing === key && !previewAudio.paused) {
+    previewAudio.pause();
+    btn.textContent = "Play";
+    btn.classList.remove("on");
+    return;
+  }
+  const song = MUSIC_PRESETS[key];
+  if (!song) return;
+  previewing = key;
+  previewAudio.pause();
+  songsEl.querySelectorAll(".song-play").forEach((b) => {
+    b.textContent = "Play";
+    b.classList.remove("on");
+  });
+  btn.textContent = "Loading";
+  const row = await lookupTrack(song.trackId);
+  if (previewing !== key) return;
+  if (!row || !row.previewUrl) {
+    btn.textContent = "Play";
+    return;
+  }
+  previewAudio.src = row.previewUrl;
+  previewAudio.volume = 0.6;
+  previewAudio.play().then(
+    () => {
+      btn.textContent = "Stop";
+      btn.classList.add("on");
+    },
+    () => {
+      btn.textContent = "Play";
+    }
+  );
+  previewAudio.onended = () => {
+    btn.textContent = "Play";
+    btn.classList.remove("on");
+    previewing = "";
+  };
+}
+
+/* ---------------- 链接：复制 / 打开 / 分享 ---------------- */
+function toastBtn(btn, text) {
+  const old = btn.textContent;
+  btn.textContent = text;
+  btn.disabled = true;
+  setTimeout(() => {
+    btn.textContent = old;
+    btn.disabled = false;
+  }, 1500);
+}
+
+copyBtn.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(linkOut.value);
+  } catch {
+    linkOut.select();
+    document.execCommand("copy");
+  }
+  toastBtn(copyBtn, "Copied");
+});
+
+document.getElementById("open").addEventListener("click", () => {
+  window.open(linkOut.value, "_blank", "noopener");
+});
+
+const shareBtn = document.getElementById("share");
+shareBtn.addEventListener("click", async () => {
+  const url = linkOut.value;
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: "A Christmas tree card", url });
+      return;
+    } catch (err) {
+      if (err && err.name === "AbortError") return;
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(url);
+  } catch {
+    linkOut.select();
+    document.execCommand("copy");
+  }
+  toastBtn(shareBtn, "Copied");
+});
+
+/* ---------------- 启动 ---------------- */
+if (!canvasOK()) {
+  document.querySelector(".qr").innerHTML =
+    '<div class="noqr">QR code unavailable in this browser. The link still works.</div>';
+}
+function canvasOK() {
+  return typeof qrcode === "function";
+}
+
+syncSegs();
+syncSongs();
+refresh();
+</script>
+</body>
+</html>

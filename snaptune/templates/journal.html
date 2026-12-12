@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Your moments · Snaptune{% endblock %}
+{% block body_class %}page journal-page{% endblock %}
+{% block content %}
+<main class="wrap">
+  <header class="topbar flat">
+    <a class="wordmark" href="/">Snaptune</a>
+  </header>
+  <header class="journal-head">
+    <div>
+      <h1>Your moments</h1>
+      <p class="count">{{ count }} moment{% if count != 1 %}s{% endif %}</p>
+    </div>
+    <div class="journal-actions">
+      {% if moments %}<a class="ghost" href="/j/{{ token }}/recap">Recap</a>{% endif %}
+      <a class="primary small" href="{{ upload_url }}">Add a photo</a>
+    </div>
+  </header>
+
+  {% if moments %}
+  <div class="grid">
+    {% for m in moments %}
+    <article class="cell" data-preview="{{ m.song.preview_url }}">
+      <a class="thumb" href="/m/{{ m.id }}">
+        <img src="{{ m.img_url }}" alt="{{ m.caption }}" loading="lazy">
+      </a>
+      <button class="mini-play" type="button" aria-label="Play preview">
+        <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.4v13.2L19 12z"/></svg>
+        <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.6 5h3.2v14H7.6zM13.2 5h3.2v14h-3.2z"/></svg>
+      </button>
+      <a class="cell-meta" href="/m/{{ m.id }}">
+        <span class="cell-title">{{ m.song.title | clean_title }}</span>
+        <span class="cell-artist">{{ m.song.artist }}</span>
+      </a>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty">
+    <p>No moments yet. Take one photo and it will start here.</p>
+  </div>
+  {% endif %}
+</main>
+{% endblock %}
+{% block scripts %}<script src="/static/player.js?v=5"></script>{% endblock %}

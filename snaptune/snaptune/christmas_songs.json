@@ -1,0 +1,1034 @@
+{
+ "calm": {
+  "en": [
+   {
+    "title": "The Christmas Song (Merry Christmas to You)",
+    "artist": "Nat King Cole"
+   },
+   {
+    "title": "White Christmas",
+    "artist": "Bing Crosby"
+   },
+   {
+    "title": "Christmas Time Is Here",
+    "artist": "Vince Guaraldi Trio"
+   },
+   {
+    "title": "O Holy Night",
+    "artist": "Josh Groban"
+   },
+   {
+    "title": "Silent Night",
+    "artist": "Kelly Clarkson"
+   },
+   {
+    "title": "Winter Song",
+    "artist": "Sara Bareilles"
+   },
+   {
+    "title": "Hallelujah",
+    "artist": "Pentatonix"
+   },
+   {
+    "title": "Mary, Did You Know?",
+    "artist": "Pentatonix"
+   },
+   {
+    "title": "O Tannenbaum",
+    "artist": "Vince Guaraldi Trio"
+   },
+   {
+    "title": "Skating",
+    "artist": "Vince Guaraldi Trio"
+   },
+   {
+    "title": "Have Yourself a Merry Little Christmas",
+    "artist": "Frank Sinatra"
+   },
+   {
+    "title": "Believe",
+    "artist": "Josh Groban"
+   },
+   {
+    "title": "River",
+    "artist": "Joni Mitchell"
+   },
+   {
+    "title": "Dance of the Sugar Plum Fairy",
+    "artist": "Pyotr Ilyich Tchaikovsky"
+   },
+   {
+    "title": "Little Drummer Boy",
+    "artist": "Pentatonix"
+   },
+   {
+    "title": "God Rest Ye Merry Gentlemen",
+    "artist": "Pentatonix"
+   },
+   {
+    "title": "White Winter Hymnal",
+    "artist": "Pentatonix"
+   },
+   {
+    "title": "Silver Bells",
+    "artist": "Bing Crosby"
+   },
+   {
+    "title": "I'll Be Home for Christmas",
+    "artist": "Bing Crosby"
+   },
+   {
+    "title": "Merry Christmas Darling",
+    "artist": "Carpenters"
+   },
+   {
+    "title": "Pretty Paper",
+    "artist": "Roy Orbison"
+   },
+   {
+    "title": "Somewhere in My Memory",
+    "artist": "John Williams"
+   },
+   {
+    "title": "Love Is Christmas",
+    "artist": "Sara Bareilles"
+   },
+   {
+    "title": "Glittery",
+    "artist": "Kacey Musgraves"
+   },
+   {
+    "title": "Where Are You Christmas?",
+    "artist": "Faith Hill"
+   },
+   {
+    "title": "Peace On Earth / Little Drummer Boy",
+    "artist": "Bing Crosby"
+   },
+   {
+    "title": "Christmas Lights",
+    "artist": "Coldplay"
+   },
+   {
+    "title": "Snow in California",
+    "artist": "Ariana Grande"
+   },
+   {
+    "title": "Cold December Night",
+    "artist": "Michael Bublé"
+   },
+   {
+    "title": "The Christmas Waltz",
+    "artist": "Frank Sinatra"
+   },
+   {
+    "title": "When Christmas Comes to Town",
+    "artist": "Matthew Hall"
+   }
+  ]
+ },
+ "nostalgic": {
+  "en": [
+   {
+    "title": "Have Yourself a Merry Little Christmas",
+    "artist": "Frank Sinatra"
+   },
+   {
+    "title": "I'll Be Home for Christmas",
+    "artist": "Bing Crosby"
+   },
+   {
+    "title": "Last Christmas",
+    "artist": "Wham!"
+   },
+   {
+    "title": "Christmas (Baby Please Come Home)",
+    "artist": "Darlene Love"
+   },
+   {
+    "title": "Please Come Home for Christmas",
+    "artist": "Eagles"
+   },
+   {
+    "title": "Driving Home for Christmas",
+    "artist": "Chris Rea"
+   },
+   {
+    "title": "White Christmas",
+    "artist": "Bing Crosby"
+   },
+   {
+    "title": "Have Yourself a Merry Little Christmas",
+    "artist": "Judy Garland"
+   },
+   {
+    "title": "Somewhere in My Memory",
+    "artist": "John Williams"
+   },
+   {
+    "title": "Christmas Time Is Here",
+    "artist": "Vince Guaraldi Trio"
+   },
+   {
+    "title": "Silver Bells",
+    "artist": "Bing Crosby"
+   },
+   {
+    "title": "(There's No Place Like) Home for the Holidays",
+    "artist": "Perry Como"
+   },
+   {
+    "title": "Happy Xmas (War Is Over)",
+    "artist": "John Lennon"
+   },
+   {
+    "title": "Do They Know It's Christmas?",
+    "artist": "Band Aid"
+   },
+   {
+    "title": "Thank God It's Christmas",
+    "artist": "Queen"
+   },
+   {
+    "title": "Fairytale of New York",
+    "artist": "The Pogues"
+   },
+   {
+    "title": "December Song (I Dreamed of Christmas)",
+    "artist": "George Michael"
+   },
+   {
+    "title": "Wonderful Christmastime",
+    "artist": "Paul McCartney"
+   },
+   {
+    "title": "Peace On Earth / Little Drummer Boy",
+    "artist": "Bing Crosby"
+   },
+   {
+    "title": "The Christmas Song",
+    "artist": "Nat King Cole"
+   },
+   {
+    "title": "Little Saint Nick",
+    "artist": "The Beach Boys"
+   },
+   {
+    "title": "Someday at Christmas",
+    "artist": "Stevie Wonder"
+   },
+   {
+    "title": "What Christmas Means to Me",
+    "artist": "Stevie Wonder"
+   },
+   {
+    "title": "Mele Kalikimaka",
+    "artist": "Bing Crosby"
+   },
+   {
+    "title": "Merry Christmas Darling",
+    "artist": "Carpenters"
+   },
+   {
+    "title": "Where Are You Christmas?",
+    "artist": "Faith Hill"
+   },
+   {
+    "title": "Grown-Up Christmas List",
+    "artist": "Amy Grant"
+   },
+   {
+    "title": "Step Into Christmas",
+    "artist": "Elton John"
+   },
+   {
+    "title": "Rudolph the Red-Nosed Reindeer",
+    "artist": "Gene Autry"
+   },
+   {
+    "title": "Santa Baby",
+    "artist": "Eartha Kitt"
+   },
+   {
+    "title": "Pretty Paper",
+    "artist": "Roy Orbison"
+   },
+   {
+    "title": "Blue Christmas",
+    "artist": "Elvis Presley"
+   }
+  ]
+ },
+ "joyful": {
+  "en": [
+   {
+    "title": "All I Want for Christmas Is You",
+    "artist": "Mariah Carey"
+   },
+   {
+    "title": "Rockin' Around the Christmas Tree",
+    "artist": "Brenda Lee"
+   },
+   {
+    "title": "Jingle Bell Rock",
+    "artist": "Bobby Helms"
+   },
+   {
+    "title": "It's the Most Wonderful Time of the Year",
+    "artist": "Andy Williams"
+   },
+   {
+    "title": "Feliz Navidad",
+    "artist": "José Feliciano"
+   },
+   {
+    "title": "Santa Tell Me",
+    "artist": "Ariana Grande"
+   },
+   {
+    "title": "Last Christmas",
+    "artist": "Wham!"
+   },
+   {
+    "title": "A Holly Jolly Christmas",
+    "artist": "Burl Ives"
+   },
+   {
+    "title": "Sleigh Ride",
+    "artist": "The Ronettes"
+   },
+   {
+    "title": "Santa Claus Is Coming to Town",
+    "artist": "The Jackson 5"
+   },
+   {
+    "title": "Rudolph the Red-Nosed Reindeer",
+    "artist": "Gene Autry"
+   },
+   {
+    "title": "Here Comes Santa Claus",
+    "artist": "Gene Autry"
+   },
+   {
+    "title": "Little Saint Nick",
+    "artist": "The Beach Boys"
+   },
+   {
+    "title": "Wonderful Christmastime",
+    "artist": "Paul McCartney"
+   },
+   {
+    "title": "Underneath the Tree",
+    "artist": "Kelly Clarkson"
+   },
+   {
+    "title": "Christmas Tree Farm",
+    "artist": "Taylor Swift"
+   },
+   {
+    "title": "You Make It Feel Like Christmas",
+    "artist": "Gwen Stefani"
+   },
+   {
+    "title": "Ribbons and Bows",
+    "artist": "Kacey Musgraves"
+   },
+   {
+    "title": "Holly Jolly Christmas",
+    "artist": "Michael Bublé"
+   },
+   {
+    "title": "Mele Kalikimaka",
+    "artist": "Bing Crosby"
+   },
+   {
+    "title": "Merry Xmas Everybody",
+    "artist": "Slade"
+   },
+   {
+    "title": "Step Into Christmas",
+    "artist": "Elton John"
+   },
+   {
+    "title": "I Wish It Could Be Christmas Everyday",
+    "artist": "Wizzard"
+   },
+   {
+    "title": "Merry Christmas Everyone",
+    "artist": "Shakin' Stevens"
+   },
+   {
+    "title": "Snowman",
+    "artist": "Sia"
+   },
+   {
+    "title": "Candy Cane Lane",
+    "artist": "Sia"
+   },
+   {
+    "title": "Christmas Wrapping",
+    "artist": "The Waitresses"
+   },
+   {
+    "title": "Linus and Lucy",
+    "artist": "Vince Guaraldi Trio"
+   },
+   {
+    "title": "Cozy Little Christmas",
+    "artist": "Katy Perry"
+   },
+   {
+    "title": "Santa Baby",
+    "artist": "Eartha Kitt"
+   }
+  ]
+ },
+ "cozy": {
+  "en": [
+   {
+    "title": "Let It Snow! Let It Snow! Let It Snow!",
+    "artist": "Dean Martin"
+   },
+   {
+    "title": "It's Beginning to Look a Lot Like Christmas",
+    "artist": "Michael Bublé"
+   },
+   {
+    "title": "A Holly Jolly Christmas",
+    "artist": "Burl Ives"
+   },
+   {
+    "title": "Sleigh Ride",
+    "artist": "Ella Fitzgerald"
+   },
+   {
+    "title": "Christmas Tree Farm",
+    "artist": "Taylor Swift"
+   },
+   {
+    "title": "Cozy Little Christmas",
+    "artist": "Katy Perry"
+   },
+   {
+    "title": "The Christmas Song",
+    "artist": "Nat King Cole"
+   },
+   {
+    "title": "Let It Snow! Let It Snow! Let It Snow!",
+    "artist": "Michael Bublé"
+   },
+   {
+    "title": "Baby, It's Cold Outside",
+    "artist": "Dean Martin"
+   },
+   {
+    "title": "Winter Wonderland",
+    "artist": "Michael Bublé"
+   },
+   {
+    "title": "Silver Bells",
+    "artist": "Bing Crosby"
+   },
+   {
+    "title": "(There's No Place Like) Home for the Holidays",
+    "artist": "Perry Como"
+   },
+   {
+    "title": "Christmas Time Is Here",
+    "artist": "Vince Guaraldi Trio"
+   },
+   {
+    "title": "O Tannenbaum",
+    "artist": "Vince Guaraldi Trio"
+   },
+   {
+    "title": "Skating",
+    "artist": "Vince Guaraldi Trio"
+   },
+   {
+    "title": "Merry Christmas Darling",
+    "artist": "Carpenters"
+   },
+   {
+    "title": "This Christmas",
+    "artist": "Donny Hathaway"
+   },
+   {
+    "title": "The Christmas Waltz",
+    "artist": "Frank Sinatra"
+   },
+   {
+    "title": "Mistletoe and Holly",
+    "artist": "Frank Sinatra"
+   },
+   {
+    "title": "Cold December Night",
+    "artist": "Michael Bublé"
+   },
+   {
+    "title": "Have Yourself a Merry Little Christmas",
+    "artist": "Frank Sinatra"
+   },
+   {
+    "title": "Glittery",
+    "artist": "Kacey Musgraves"
+   },
+   {
+    "title": "Love Is Christmas",
+    "artist": "Sara Bareilles"
+   },
+   {
+    "title": "Winter Things",
+    "artist": "Ariana Grande"
+   },
+   {
+    "title": "Driving Home for Christmas",
+    "artist": "Chris Rea"
+   },
+   {
+    "title": "Pretty Paper",
+    "artist": "Roy Orbison"
+   },
+   {
+    "title": "I'll Be Home for Christmas",
+    "artist": "Bing Crosby"
+   },
+   {
+    "title": "White Christmas",
+    "artist": "Bing Crosby"
+   },
+   {
+    "title": "Merry Christmas Baby",
+    "artist": "Charles Brown"
+   },
+   {
+    "title": "Hard Candy Christmas",
+    "artist": "Dolly Parton"
+   },
+   {
+    "title": "Linus and Lucy",
+    "artist": "Vince Guaraldi Trio"
+   },
+   {
+    "title": "Holly Jolly Christmas",
+    "artist": "Michael Bublé"
+   },
+   {
+    "title": "Wonderful Christmastime",
+    "artist": "Paul McCartney"
+   }
+  ]
+ },
+ "lonely": {
+  "en": [
+   {
+    "title": "Blue Christmas",
+    "artist": "Elvis Presley"
+   },
+   {
+    "title": "Christmas Lights",
+    "artist": "Coldplay"
+   },
+   {
+    "title": "River",
+    "artist": "Joni Mitchell"
+   },
+   {
+    "title": "Hard Candy Christmas",
+    "artist": "Dolly Parton"
+   },
+   {
+    "title": "Someday at Christmas",
+    "artist": "Stevie Wonder"
+   },
+   {
+    "title": "'Tis the Damn Season",
+    "artist": "Taylor Swift"
+   },
+   {
+    "title": "Please Come Home for Christmas",
+    "artist": "Eagles"
+   },
+   {
+    "title": "Lonely This Christmas",
+    "artist": "Mud"
+   },
+   {
+    "title": "Christmases When You Were Mine",
+    "artist": "Taylor Swift"
+   },
+   {
+    "title": "Same Old Lang Syne",
+    "artist": "Dan Fogelberg"
+   },
+   {
+    "title": "2000 Miles",
+    "artist": "The Pretenders"
+   },
+   {
+    "title": "Miss You Most (At Christmas Time)",
+    "artist": "Mariah Carey"
+   },
+   {
+    "title": "Christmas Makes Me Cry",
+    "artist": "Kacey Musgraves"
+   },
+   {
+    "title": "Snow in California",
+    "artist": "Ariana Grande"
+   },
+   {
+    "title": "Make It to Christmas",
+    "artist": "Alessia Cara"
+   },
+   {
+    "title": "Where Are You Christmas?",
+    "artist": "Faith Hill"
+   },
+   {
+    "title": "Thank God It's Christmas",
+    "artist": "Queen"
+   },
+   {
+    "title": "Fairytale of New York",
+    "artist": "The Pogues"
+   },
+   {
+    "title": "Christmas Time Is Here",
+    "artist": "Vince Guaraldi Trio"
+   },
+   {
+    "title": "Merry Christmas Baby",
+    "artist": "Charles Brown"
+   },
+   {
+    "title": "Pretty Paper",
+    "artist": "Roy Orbison"
+   },
+   {
+    "title": "Happy Xmas (War Is Over)",
+    "artist": "John Lennon"
+   },
+   {
+    "title": "Do They Know It's Christmas?",
+    "artist": "Band Aid"
+   },
+   {
+    "title": "December Song (I Dreamed of Christmas)",
+    "artist": "George Michael"
+   },
+   {
+    "title": "I'll Be Home for Christmas",
+    "artist": "Bing Crosby"
+   },
+   {
+    "title": "Have Yourself a Merry Little Christmas",
+    "artist": "Judy Garland"
+   },
+   {
+    "title": "Last Christmas",
+    "artist": "Wham!"
+   },
+   {
+    "title": "Somewhere in My Memory",
+    "artist": "John Williams"
+   },
+   {
+    "title": "Christmas (Baby Please Come Home)",
+    "artist": "Darlene Love"
+   },
+   {
+    "title": "Hallelujah",
+    "artist": "Pentatonix"
+   }
+  ]
+ },
+ "dreamy": {
+  "en": [
+   {
+    "title": "Snowman",
+    "artist": "Sia"
+   },
+   {
+    "title": "White Winter Hymnal",
+    "artist": "Pentatonix"
+   },
+   {
+    "title": "Winter Wonderland",
+    "artist": "Tony Bennett"
+   },
+   {
+    "title": "Somewhere in My Memory",
+    "artist": "John Williams"
+   },
+   {
+    "title": "A Marshmallow World",
+    "artist": "Dean Martin"
+   },
+   {
+    "title": "Carol of the Bells",
+    "artist": "Pentatonix"
+   },
+   {
+    "title": "Dance of the Sugar Plum Fairy",
+    "artist": "Pyotr Ilyich Tchaikovsky"
+   },
+   {
+    "title": "Believe",
+    "artist": "Josh Groban"
+   },
+   {
+    "title": "Christmas Eve / Sarajevo 12/24",
+    "artist": "Trans-Siberian Orchestra"
+   },
+   {
+    "title": "Snow in California",
+    "artist": "Ariana Grande"
+   },
+   {
+    "title": "Christmas Time Is Here",
+    "artist": "Vince Guaraldi Trio"
+   },
+   {
+    "title": "Skating",
+    "artist": "Vince Guaraldi Trio"
+   },
+   {
+    "title": "River",
+    "artist": "Joni Mitchell"
+   },
+   {
+    "title": "Hallelujah",
+    "artist": "Pentatonix"
+   },
+   {
+    "title": "O Holy Night",
+    "artist": "Josh Groban"
+   },
+   {
+    "title": "Wizards in Winter",
+    "artist": "Trans-Siberian Orchestra"
+   },
+   {
+    "title": "Christmas Lights",
+    "artist": "Coldplay"
+   },
+   {
+    "title": "Where Are You Christmas?",
+    "artist": "Faith Hill"
+   },
+   {
+    "title": "Christmas Tree Farm",
+    "artist": "Taylor Swift"
+   },
+   {
+    "title": "Glittery",
+    "artist": "Kacey Musgraves"
+   },
+   {
+    "title": "Love Is Christmas",
+    "artist": "Sara Bareilles"
+   },
+   {
+    "title": "Winter Things",
+    "artist": "Ariana Grande"
+   },
+   {
+    "title": "Mary, Did You Know?",
+    "artist": "Pentatonix"
+   },
+   {
+    "title": "Little Drummer Boy",
+    "artist": "Pentatonix"
+   },
+   {
+    "title": "Peace On Earth / Little Drummer Boy",
+    "artist": "Bing Crosby"
+   },
+   {
+    "title": "Happy Xmas (War Is Over)",
+    "artist": "John Lennon"
+   },
+   {
+    "title": "When Christmas Comes to Town",
+    "artist": "Matthew Hall"
+   },
+   {
+    "title": "O Tannenbaum",
+    "artist": "Vince Guaraldi Trio"
+   },
+   {
+    "title": "White Christmas",
+    "artist": "Bing Crosby"
+   },
+   {
+    "title": "God Rest Ye Merry Gentlemen",
+    "artist": "Pentatonix"
+   },
+   {
+    "title": "Silver Bells",
+    "artist": "Bing Crosby"
+   }
+  ]
+ },
+ "energetic": {
+  "en": [
+   {
+    "title": "Underneath the Tree",
+    "artist": "Kelly Clarkson"
+   },
+   {
+    "title": "Run Rudolph Run",
+    "artist": "Chuck Berry"
+   },
+   {
+    "title": "Christmas Wrapping",
+    "artist": "The Waitresses"
+   },
+   {
+    "title": "Step Into Christmas",
+    "artist": "Elton John"
+   },
+   {
+    "title": "Like It's Christmas",
+    "artist": "Jonas Brothers"
+   },
+   {
+    "title": "Sleigh Ride",
+    "artist": "The Ronettes"
+   },
+   {
+    "title": "Linus and Lucy",
+    "artist": "Vince Guaraldi Trio"
+   },
+   {
+    "title": "Christmas in Hollis",
+    "artist": "Run-DMC"
+   },
+   {
+    "title": "Wizards in Winter",
+    "artist": "Trans-Siberian Orchestra"
+   },
+   {
+    "title": "Christmas Eve / Sarajevo 12/24",
+    "artist": "Trans-Siberian Orchestra"
+   },
+   {
+    "title": "Santa's Coming for Us",
+    "artist": "Sia"
+   },
+   {
+    "title": "Jingle Bell Rock",
+    "artist": "Daryl Hall & John Oates"
+   },
+   {
+    "title": "Merry Christmas (I Don't Want to Fight Tonight)",
+    "artist": "Ramones"
+   },
+   {
+    "title": "Santa Claus Is Back in Town",
+    "artist": "Elvis Presley"
+   },
+   {
+    "title": "Christmas (Baby Please Come Home)",
+    "artist": "Darlene Love"
+   },
+   {
+    "title": "8 Days of Christmas",
+    "artist": "Destiny's Child"
+   },
+   {
+    "title": "Mistletoe",
+    "artist": "Justin Bieber"
+   },
+   {
+    "title": "Santa Claus Is Comin' to Town",
+    "artist": "Bruce Springsteen"
+   },
+   {
+    "title": "Must Be Santa",
+    "artist": "Bob Dylan"
+   },
+   {
+    "title": "My Only Wish (This Year)",
+    "artist": "Britney Spears"
+   },
+   {
+    "title": "Merry Christmas, Happy Holidays",
+    "artist": "*NSYNC"
+   },
+   {
+    "title": "Carol of the Bells",
+    "artist": "Pentatonix"
+   },
+   {
+    "title": "All I Want for Christmas Is You",
+    "artist": "Mariah Carey"
+   },
+   {
+    "title": "Rockin' Around the Christmas Tree",
+    "artist": "Brenda Lee"
+   },
+   {
+    "title": "Santa Tell Me",
+    "artist": "Ariana Grande"
+   },
+   {
+    "title": "Feliz Navidad",
+    "artist": "José Feliciano"
+   },
+   {
+    "title": "Little Saint Nick",
+    "artist": "The Beach Boys"
+   },
+   {
+    "title": "Merry Xmas Everybody",
+    "artist": "Slade"
+   },
+   {
+    "title": "I Wish It Could Be Christmas Everyday",
+    "artist": "Wizzard"
+   },
+   {
+    "title": "Holly Jolly Christmas",
+    "artist": "Michael Bublé"
+   },
+   {
+    "title": "It's the Most Wonderful Time of the Year",
+    "artist": "Andy Williams"
+   },
+   {
+    "title": "Candy Cane Lane",
+    "artist": "Sia"
+   }
+  ]
+ },
+ "tender": {
+  "en": [
+   {
+    "title": "Mistletoe",
+    "artist": "Justin Bieber"
+   },
+   {
+    "title": "This Christmas",
+    "artist": "Donny Hathaway"
+   },
+   {
+    "title": "Merry Christmas Darling",
+    "artist": "Carpenters"
+   },
+   {
+    "title": "Make It to Christmas",
+    "artist": "Alessia Cara"
+   },
+   {
+    "title": "Christmas Canon",
+    "artist": "Trans-Siberian Orchestra"
+   },
+   {
+    "title": "Wonderful Christmastime",
+    "artist": "Paul McCartney"
+   },
+   {
+    "title": "Love Is Christmas",
+    "artist": "Sara Bareilles"
+   },
+   {
+    "title": "Glittery",
+    "artist": "Kacey Musgraves"
+   },
+   {
+    "title": "Wrapped in Red",
+    "artist": "Kelly Clarkson"
+   },
+   {
+    "title": "Christmas Tree Farm",
+    "artist": "Taylor Swift"
+   },
+   {
+    "title": "Underneath the Tree",
+    "artist": "Kelly Clarkson"
+   },
+   {
+    "title": "All I Want for Christmas Is You",
+    "artist": "Mariah Carey"
+   },
+   {
+    "title": "Have Yourself a Merry Little Christmas",
+    "artist": "Frank Sinatra"
+   },
+   {
+    "title": "Baby, It's Cold Outside",
+    "artist": "Dean Martin"
+   },
+   {
+    "title": "The Christmas Song",
+    "artist": "Nat King Cole"
+   },
+   {
+    "title": "When Christmas Comes to Town",
+    "artist": "Matthew Hall"
+   },
+   {
+    "title": "Santa Baby",
+    "artist": "Eartha Kitt"
+   },
+   {
+    "title": "Christmas (Baby Please Come Home)",
+    "artist": "Darlene Love"
+   },
+   {
+    "title": "I'll Be Home for Christmas",
+    "artist": "Bing Crosby"
+   },
+   {
+    "title": "Winter Things",
+    "artist": "Ariana Grande"
+   },
+   {
+    "title": "Mary, Did You Know?",
+    "artist": "Pentatonix"
+   },
+   {
+    "title": "Someday at Christmas",
+    "artist": "Stevie Wonder"
+   },
+   {
+    "title": "What Christmas Means to Me",
+    "artist": "Stevie Wonder"
+   },
+   {
+    "title": "Merry Christmas Baby",
+    "artist": "Charles Brown"
+   },
+   {
+    "title": "Grown-Up Christmas List",
+    "artist": "Amy Grant"
+   },
+   {
+    "title": "Last Christmas",
+    "artist": "Wham!"
+   },
+   {
+    "title": "Snowman",
+    "artist": "Sia"
+   },
+   {
+    "title": "Cozy Little Christmas",
+    "artist": "Katy Perry"
+   },
+   {
+    "title": "Christmas Lights",
+    "artist": "Coldplay"
+   },
+   {
+    "title": "Mistletoe and Holly",
+    "artist": "Frank Sinatra"
+   },
+   {
+    "title": "Silver Bells",
+    "artist": "Bing Crosby"
+   }
+  ]
+ }
+}
