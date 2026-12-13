@@ -44,6 +44,10 @@ journal              (every photo + song you've saved, and a shareable recap)
 https://music.apple.com/us/playlist/...   (import your playlist)
 ```
 
+## Talking in your own words
+
+Both agents put **ASI:One (`asi1-mini`)** in front of their engines: it reads what you say in any language, turns it into the engine's commands (one or several, in order), and rewrites the engine's answer back in your language. Links are swapped for tokens before the rewrite and put back after, so the model can never break a card or song link; if the model is slow or down, you still get the engine's own answer. Set `ASI1_API_KEY` to turn it on (`agents/talk.py`).
+
 ## What's real here
 
 - **Noel** builds the card link with the same validator the card page uses (`card/cardlink.py` ↔ `card/c/config.js`, byte-identical encoding, 13 cross-checked cases), so every link it hands out opens. The card is a static page; everything about it lives in the link.

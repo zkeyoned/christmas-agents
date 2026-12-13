@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import base64
 import os
+import re
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Awaitable, Callable
@@ -42,7 +43,7 @@ def make_agent(name: str, seed_env: str, port: int, description: str) -> Agent:
         # the profile page shown on Agentverse / ASI:One, published with the agent's details
         readme = Path(__file__).resolve().parent / "profile" / f"{name}.md"
         return Agent(name=name, seed=seed, port=port, mailbox=True, publish_agent_details=True, description=description,
-                     readme_path=str(readme) if readme.exists() else None)
+                     readme_path=str(readme) if readme.exists() else None, handle=name)
     # no seed in the environment: local try-out only. The address is throwaway and nothing is registered.
     return Agent(name=name, seed=f"local-tryout-{name}", port=port, endpoint=[f"http://127.0.0.1:{port}/submit"], description=description)
 
@@ -65,6 +66,16 @@ def _images(ctx: Context, item: ResourceContent) -> list[bytes]:
         except Exception as exc:  # one unreadable attachment must not sink the whole message
             ctx.logger.warning(f"could not read attachment {res.uri}: {exc}")
     return out
+
+
+MENTION = re.compile(r"(?<!\S)@[\w.\-]+")
+GREETING = re.compile(r"(你好|您好|嗨|哈喽|哈啰|在吗|在不在|hello|hi|hey)[啊呀呢吗!！~～。.\s]*", re.I)
+
+
+def _clean(text: str) -> str:
+    """Drop @mentions (ASI:One keeps them in the text) and read a bare greeting in any language as `hi`."""
+    text = MENTION.sub("", text).strip()
+    return "hi" if GREETING.fullmatch(text) else text
 
 
 def attach_chat(agent: Agent, reply: Reply, hello: str) -> Protocol:
@@ -91,7 +102,7 @@ def attach_chat(agent: Agent, reply: Reply, hello: str) -> Protocol:
             # tell the chat UI this agent takes attachments, so the paperclip shows up
             await ctx.send(sender, ChatMessage(timestamp=datetime.now(timezone.utc), msg_id=uuid4(),
                                                content=[MetadataContent(type="metadata", metadata={"attachments": "true"})]))
-        text = "\n".join(t for t in texts if t).strip()
+        text = _clean("\n".join(t for t in texts if t))
         if not text and not images:
             if started and not ended:
                 await ctx.send(sender, message(hello))

@@ -4,8 +4,10 @@
 
 Everything it knows how to do is in card_brain.py; this file only connects that to the chat protocol.
 """
+import json
 import os
 
+import talk
 import tree_brain
 from card_brain import HELP, step
 from chat import attach_chat, make_agent
@@ -30,7 +32,27 @@ async def reply(sender: str, text: str, images: list, state: dict):
     return step(state or None, text, CARD_BASE_URL)
 
 
-attach_chat(agent, reply, HELP + tree_brain.HELP_LINE)
+def _card_state(state: dict) -> str:
+    cfg = (state or {}).get("cfg")
+    if not cfg:
+        return "No card has been made in this chat yet."
+    return ("Current card in this chat: " + json.dumps({k: cfg.get(k) for k in ("to", "from", "theme", "music", "msg") if cfg.get(k)},
+                                                      ensure_ascii=False) + ". Changes apply to this card.")
+
+
+PERSONA = ("You are Noel, a cheerful Christmas card maker on ASI:One. You turn a few words into an animated Christmas-tree "
+           "card (envelope, particle tree, handwritten message, music) and hand back a link, and you can design a photo tree.")
+
+EXAMPLES = """- "帮我给我妈做张卡，就说谢谢你每年都陪着我，我是小一" -> ["a card for 妈妈 from 小一: 谢谢你每年都陪着我"]
+- "make a card for my team, something festive" -> ["a card for my team"]
+- "换成蓝色的，雪多一点" -> ["make it icy blue", "more snow"]
+- "加点爵士乐" -> ["add jazz"]   "不要音乐" -> ["no music"]   "顶上放个爱心" -> ["put a heart on top"]
+- "换一句祝福" -> ["another message"]   "署名改成全家" -> ["sign it from 全家"]   "重新来，给奶奶的" -> ["start over: card for 奶奶"]
+- "随便来一张给 Alex" -> ["surprise me, it's for Alex"]
+- "做一棵挂照片的树，给我家猫 Mochi" -> ["a photo tree for my cat Mochi"]
+- "what themes do you have?" / "help" -> ["help"]"""
+
+attach_chat(agent, talk.wrap(reply, PERSONA, HELP + tree_brain.HELP_LINE, _card_state, EXAMPLES), HELP + tree_brain.HELP_LINE)
 
 if __name__ == "__main__":
     print(f"[noel-card-maker] address: {agent.address}")
