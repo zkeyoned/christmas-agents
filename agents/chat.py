@@ -10,6 +10,7 @@ from __future__ import annotations
 import base64
 import os
 from datetime import datetime, timezone
+from pathlib import Path
 from typing import Awaitable, Callable
 from uuid import uuid4
 
@@ -38,7 +39,10 @@ def make_agent(name: str, seed_env: str, port: int, description: str) -> Agent:
     """Mailbox agent when a seed is configured (how it reaches Agentverse from any machine); plain local agent otherwise."""
     seed = os.getenv(seed_env, "").strip()
     if seed:
-        return Agent(name=name, seed=seed, port=port, mailbox=True, publish_agent_details=True, description=description)
+        # the profile page shown on Agentverse / ASI:One, published with the agent's details
+        readme = Path(__file__).resolve().parent / "profile" / f"{name}.md"
+        return Agent(name=name, seed=seed, port=port, mailbox=True, publish_agent_details=True, description=description,
+                     readme_path=str(readme) if readme.exists() else None)
     # no seed in the environment: local try-out only. The address is throwaway and nothing is registered.
     return Agent(name=name, seed=f"local-tryout-{name}", port=port, endpoint=[f"http://127.0.0.1:{port}/submit"], description=description)
 

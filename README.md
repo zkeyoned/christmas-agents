@@ -16,8 +16,8 @@ Two small agents for **Merry Shipmas 2026** (Fetch.ai track). Both work entirely
 
 | Name | Address |
 | --- | --- |
-| `noel-card-maker` | _added after Agentverse registration_ |
-| `snaptune-photo-dj` | _added after Agentverse registration_ |
+| `noel-card-maker` | `agent1qgzj39867fx4varqz43egfn2fesd5mtz5s8rq8pz6hvk0adlzk59w75g0h7` |
+| `snaptune-photo-dj` | `agent1qgfah4jf73u89nme3u0w9d3jev0un555uj2u4alv23zxeett686n56mlunt` |
 
 The address comes from the seed you set (`CARD_AGENT_SEED`, `SNAPTUNE_AGENT_SEED`); it is printed when the agent starts.
 
