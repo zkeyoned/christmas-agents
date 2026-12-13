@@ -1,5 +1,7 @@
 # Snaptune — the song for your photo
 
+Accepts image attachments — use the ➕ button in chat.
+
 ![tag:innovationlab](https://img.shields.io/badge/innovationlab-3D8BD3)
 ![tag:hackathon](https://img.shields.io/badge/hackathon-5F43F1)
 

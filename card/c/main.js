@@ -2508,6 +2508,8 @@ async function saveVideo(btn) {
   recording = true;
   const portrait = window.innerHeight >= window.innerWidth;
   const out = document.createElement("canvas");
+  // Size the canvas before capturing: Safari's recorder keeps the size the canvas had when capture began (default 300×150).
+  await renderCardImage(portrait, { canvas: out, scale: 2 / 3, t: 0 });
   const stream = out.captureStream(30);
   const music = musicStream();
   if (music) music.getAudioTracks().forEach((tr) => stream.addTrack(tr));

@@ -52,45 +52,76 @@ def make_agent(name: str, seed_env: str, port: int, description: str) -> Agent:
 STORAGE = os.getenv("AGENTVERSE_STORAGE_URL", "https://agentverse.ai/v1/storage").rstrip("/")
 
 
+def _fetch_url(ctx: Context, url: str) -> bytes:
+    try:
+        r = requests.get(url, timeout=20)
+        ok = r.ok and (r.headers.get("content-type", "").startswith("image/") or r.content[:4] in (b"\xff\xd8\xff\xe0", b"\xff\xd8\xff\xe1", b"\x89PNG") or r.content[:3] == b"\xff\xd8\xff")
+        ctx.logger.info(f"attachment GET {url[:100]}: {r.status_code} {r.headers.get('content-type', '')} {len(r.content)} bytes")
+        return r.content if ok else b""
+    except Exception as exc:
+        ctx.logger.warning(f"attachment GET failed {url[:100]}: {exc}")
+        return b""
+
+
 def _images(ctx: Context, item: ResourceContent) -> list[bytes]:
     """Bytes of every image attached to one chat item.
 
-    ASI:One puts attachments in Agentverse storage and sends their id; the agent reads them with its own identity.
-    Tries the resource id against the official storage URL first, then whatever the resource URI points at.
+    The chat interface sends an attachment URL in ResourceContent (resource.uri, or metadata url/uri/source/image_url).
+    Fetch it directly; if that is an Agentverse storage asset that needs the agent's identity, read it through storage.
     """
     out: list[bytes] = []
     resources = item.resource if isinstance(item.resource, list) else [item.resource]
     for res in resources:
         uri = str(getattr(res, "uri", "") or "")
         meta = getattr(res, "metadata", None) or {}
-        ctx.logger.info(f"attachment: id={item.resource_id} uri={uri[:120]} meta={meta}")
+        ctx.logger.info(f"attachment: id={item.resource_id} uri={uri[:120]} meta={str(meta)[:300]}")
         mime = str(meta.get("mime_type", "") or meta.get("mimeType", ""))
         if mime and not mime.startswith("image/"):
             continue
-        tries = [(STORAGE, str(item.resource_id))]
-        if "/assets/" in uri:
-            base, rest = uri.split("/assets/", 1)
-            tries.append((base, rest.strip("/").split("/")[0]))
+        urls = [u for u in [uri] + [str(meta.get(k, "")) for k in ("url", "uri", "source", "image_url")] if u.startswith("http")]
         raw = b""
-        for base, asset_id in tries:
-            try:
-                data = ExternalStorage(identity=ctx.agent.identity, storage_url=base).download(asset_id)
-                raw = base64.b64decode(data.get("contents", "") or "")
-                ctx.logger.info(f"attachment read from {base} ({asset_id}): {len(raw)} bytes, keys={list(data)[:6]}")
-                if raw:
-                    break
-            except Exception as exc:
-                ctx.logger.warning(f"attachment not readable at {base} ({asset_id}): {str(exc)[:200]}")
-        if not raw and uri.startswith("http") and "/assets/" not in uri:
-            try:
-                r = requests.get(uri, timeout=15)
-                if r.ok:
-                    raw = r.content
-                ctx.logger.info(f"attachment fetched by url: {r.status_code}, {len(raw)} bytes")
-            except Exception as exc:
-                ctx.logger.warning(f"attachment url fetch failed: {exc}")
+        for u in dict.fromkeys(urls):
+            raw = _fetch_url(ctx, u)
+            if raw:
+                break
+        if not raw:
+            tries = [(STORAGE, str(item.resource_id))]
+            for u in urls:
+                if "/assets/" in u:
+                    base, rest = u.split("/assets/", 1)
+                    tries.append((base, rest.strip("/").split("/")[0]))
+            for base, asset_id in tries:
+                try:
+                    data = ExternalStorage(identity=ctx.agent.identity, storage_url=base).download(asset_id)
+                    raw = base64.b64decode(data.get("contents", "") or "")
+                    ctx.logger.info(f"attachment read from storage {base} ({asset_id}): {len(raw)} bytes")
+                    if raw:
+                        break
+                except Exception as exc:
+                    ctx.logger.warning(f"attachment not readable at {base} ({asset_id}): {str(exc)[:200]}")
         if raw and len(raw) <= MAX_IMAGE:
             out.append(raw)
+    return out
+
+
+def _images_from_metadata(ctx: Context, meta: dict) -> list[bytes]:
+    """Some clients describe an attached image in a metadata item (a URL or an Agentverse asset id) instead of a resource item."""
+    out: list[bytes] = []
+    for key, val in meta.items():
+        val = str(val)
+        if re.match(r"https?://\S+$", val) and key.lower() != "attachments":
+            try:
+                if "/assets/" in val:
+                    base, rest = val.split("/assets/", 1)
+                    data = ExternalStorage(identity=ctx.agent.identity, storage_url=base).download(rest.strip("/").split("/")[0])
+                    raw = base64.b64decode(data.get("contents", "") or "")
+                else:
+                    raw = _fetch_url(ctx, val)
+                ctx.logger.info(f"metadata image {key}: {len(raw)} bytes")
+                if raw and len(raw) <= MAX_IMAGE:
+                    out.append(raw)
+            except Exception as exc:
+                ctx.logger.warning(f"metadata image {key} unreadable: {str(exc)[:200]}")
     return out
 
 
@@ -124,6 +155,10 @@ def attach_chat(agent: Agent, reply: Reply, hello: str) -> Protocol:
                 texts.append(item.text)
             elif isinstance(item, ResourceContent):
                 images.extend(_images(ctx, item))
+            elif isinstance(item, MetadataContent):
+                meta = dict(item.metadata or {})
+                ctx.logger.info(f"metadata: {str(meta)[:600]}")
+                images.extend(_images_from_metadata(ctx, meta))
 
         if started:
             # tell the chat UI this agent takes attachments, so the paperclip shows up
@@ -143,7 +178,9 @@ def attach_chat(agent: Agent, reply: Reply, hello: str) -> Protocol:
         except Exception as exc:
             ctx.logger.exception(f"reply failed for {sender}: {exc}")
             answer = "Something went wrong on my side and I couldn't finish that. Please send it once more."
-        await ctx.send(sender, message(answer))
+        await ctx.send(sender, ChatMessage(timestamp=datetime.now(timezone.utc), msg_id=uuid4(),
+                                           content=[TextContent(type="text", text=answer),
+                                                    MetadataContent(type="metadata", metadata={"attachments": "true"})]))
 
     @proto.on_message(ChatAcknowledgement)
     async def on_ack(ctx: Context, sender: str, msg: ChatAcknowledgement):
