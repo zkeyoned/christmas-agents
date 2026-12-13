@@ -75,8 +75,9 @@ def _images(ctx: Context, item: ResourceContent) -> list[bytes]:
         uri = str(getattr(res, "uri", "") or "")
         meta = getattr(res, "metadata", None) or {}
         ctx.logger.info(f"attachment: id={item.resource_id} uri={uri[:120]} meta={str(meta)[:300]}")
-        mime = str(meta.get("mime_type", "") or meta.get("mimeType", ""))
-        if mime and not mime.startswith("image/"):
+        # ASI:One sends mime_type "image" (no subtype); only skip what is clearly something else. _fetch_url checks the bytes.
+        mime = str(meta.get("mime_type", "") or meta.get("mimeType", "")).lower()
+        if mime and not mime.startswith("image") and mime.split("/")[0] in ("video", "audio", "text", "application"):
             continue
         urls = [u for u in [uri] + [str(meta.get(k, "")) for k in ("url", "uri", "source", "image_url")] if u.startswith("http")]
         raw = b""
@@ -145,6 +146,7 @@ def attach_chat(agent: Agent, reply: Reply, hello: str) -> Protocol:
         texts: list[str] = []
         images: list[bytes] = []
         started = ended = False
+        attached = 0
         ctx.logger.info(f"message from {sender[:16]}…: " + ", ".join(type(i).__name__ for i in msg.content))
         for item in msg.content:
             if isinstance(item, StartSessionContent):
@@ -154,6 +156,7 @@ def attach_chat(agent: Agent, reply: Reply, hello: str) -> Protocol:
             elif isinstance(item, TextContent):
                 texts.append(item.text)
             elif isinstance(item, ResourceContent):
+                attached += 1
                 images.extend(_images(ctx, item))
             elif isinstance(item, MetadataContent):
                 meta = dict(item.metadata or {})
@@ -165,6 +168,13 @@ def attach_chat(agent: Agent, reply: Reply, hello: str) -> Protocol:
             await ctx.send(sender, ChatMessage(timestamp=datetime.now(timezone.utc), msg_id=uuid4(),
                                                content=[MetadataContent(type="metadata", metadata={"attachments": "true"})]))
         text = _clean("\n".join(t for t in texts if t))
+        if attached and not images:
+            # say so plainly instead of answering as if nothing had been attached
+            ctx.logger.warning(f"{attached} attachment(s) from {sender[:16]}… could not be read as an image")
+            await ctx.send(sender, ChatMessage(timestamp=datetime.now(timezone.utc), msg_id=uuid4(), content=[
+                TextContent(type="text", text="I got your attachment but couldn't open it as a photo. Please send it again as a JPG or PNG (under 10 MB), or paste a direct link to the image."),
+                MetadataContent(type="metadata", metadata={"attachments": "true"})]))
+            return
         if not text and not images:
             if started and not ended:
                 await ctx.send(sender, message(hello))
