@@ -15,6 +15,7 @@ from pathlib import Path
 from typing import Awaitable, Callable
 from uuid import uuid4
 
+import requests
 from uagents import Agent, Context, Protocol
 from uagents_core.contrib.protocols.chat import (
     ChatAcknowledgement,
@@ -48,23 +49,48 @@ def make_agent(name: str, seed_env: str, port: int, description: str) -> Agent:
     return Agent(name=name, seed=f"local-tryout-{name}", port=port, endpoint=[f"http://127.0.0.1:{port}/submit"], description=description)
 
 
+STORAGE = os.getenv("AGENTVERSE_STORAGE_URL", "https://agentverse.ai/v1/storage").rstrip("/")
+
+
 def _images(ctx: Context, item: ResourceContent) -> list[bytes]:
-    """Bytes of every image attached to one chat item. Attachments live in Agentverse storage, readable with the agent's own identity."""
+    """Bytes of every image attached to one chat item.
+
+    ASI:One puts attachments in Agentverse storage and sends their id; the agent reads them with its own identity.
+    Tries the resource id against the official storage URL first, then whatever the resource URI points at.
+    """
     out: list[bytes] = []
     resources = item.resource if isinstance(item.resource, list) else [item.resource]
     for res in resources:
-        mime = (res.metadata or {}).get("mime_type", "")
+        uri = str(getattr(res, "uri", "") or "")
+        meta = getattr(res, "metadata", None) or {}
+        ctx.logger.info(f"attachment: id={item.resource_id} uri={uri[:120]} meta={meta}")
+        mime = str(meta.get("mime_type", "") or meta.get("mimeType", ""))
         if mime and not mime.startswith("image/"):
             continue
-        try:
-            storage = ExternalStorage(identity=ctx.agent.identity, storage_url=res.uri.rsplit("/assets/", 1)[0] if "/assets/" in res.uri else None)
-            asset_id = res.uri.rstrip("/").split("/")[-1] if "/" in res.uri else str(item.resource_id)
-            data = storage.download(asset_id)
-            raw = base64.b64decode(data.get("contents", ""))
-            if raw and len(raw) <= MAX_IMAGE:
-                out.append(raw)
-        except Exception as exc:  # one unreadable attachment must not sink the whole message
-            ctx.logger.warning(f"could not read attachment {res.uri}: {exc}")
+        tries = [(STORAGE, str(item.resource_id))]
+        if "/assets/" in uri:
+            base, rest = uri.split("/assets/", 1)
+            tries.append((base, rest.strip("/").split("/")[0]))
+        raw = b""
+        for base, asset_id in tries:
+            try:
+                data = ExternalStorage(identity=ctx.agent.identity, storage_url=base).download(asset_id)
+                raw = base64.b64decode(data.get("contents", "") or "")
+                ctx.logger.info(f"attachment read from {base} ({asset_id}): {len(raw)} bytes, keys={list(data)[:6]}")
+                if raw:
+                    break
+            except Exception as exc:
+                ctx.logger.warning(f"attachment not readable at {base} ({asset_id}): {str(exc)[:200]}")
+        if not raw and uri.startswith("http") and "/assets/" not in uri:
+            try:
+                r = requests.get(uri, timeout=15)
+                if r.ok:
+                    raw = r.content
+                ctx.logger.info(f"attachment fetched by url: {r.status_code}, {len(raw)} bytes")
+            except Exception as exc:
+                ctx.logger.warning(f"attachment url fetch failed: {exc}")
+        if raw and len(raw) <= MAX_IMAGE:
+            out.append(raw)
     return out
 
 
@@ -88,6 +114,7 @@ def attach_chat(agent: Agent, reply: Reply, hello: str) -> Protocol:
         texts: list[str] = []
         images: list[bytes] = []
         started = ended = False
+        ctx.logger.info(f"message from {sender[:16]}…: " + ", ".join(type(i).__name__ for i in msg.content))
         for item in msg.content:
             if isinstance(item, StartSessionContent):
                 started = True

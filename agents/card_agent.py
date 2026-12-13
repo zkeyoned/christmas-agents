@@ -52,7 +52,21 @@ EXAMPLES = """- "帮我给我妈做张卡，就说谢谢你每年都陪着我，
 - "做一棵挂照片的树，给我家猫 Mochi" -> ["a photo tree for my cat Mochi"]
 - "what themes do you have?" / "help" -> ["help"]"""
 
-attach_chat(agent, talk.wrap(reply, PERSONA, HELP + tree_brain.HELP_LINE, _card_state, EXAMPLES), HELP + tree_brain.HELP_LINE)
+INTRO = """\
+🎄 **I'm Noel — I make Christmas cards that come alive.** You send one link; they open an envelope and watch it happen.
+
+**1 · Animated tree card** — a tree grows out of glowing particles, a ribbon winds around it, and your words write themselves in by hand.
+- Just tell me who it's for: `a card for Mom from Sam: thank you for every Christmas morning`
+- 8 looks: Rose Night, Aurora Ice, Golden Hearth, Silver Snow, Emerald Velvet, Candy Cane, Midnight Gold, Gingerbread
+- 🎵 Music: classic carols, upbeat, quiet piano, jazz, pop or choir — or silence
+- Light snow to a blizzard, a star or a heart on top. No words yet? I'll write a message that fits who it's for.
+
+**2 · Photo tree** — hang your own photos on a Christmas tree, pick an opening and an ending, add a carol, and save it as a video for Stories.
+- `a photo tree for my family, cozy`
+
+Change anything afterwards in plain words — "make it blue", "more snow", "add jazz", "another message"."""
+
+attach_chat(agent, talk.wrap(reply, PERSONA, HELP + tree_brain.HELP_LINE, _card_state, EXAMPLES, INTRO), INTRO)
 
 if __name__ == "__main__":
     print(f"[noel-card-maker] address: {agent.address}")

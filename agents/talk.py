@@ -100,7 +100,7 @@ def _hide_links(md: str) -> tuple[str, dict[str, str]]:
 
 
 def wrap(reply: Reply, persona: str, commands: str, describe_state: Callable[[dict], str] | None = None,
-         examples: str = "") -> Reply:
+         examples: str = "", intro: str = "") -> Reply:
     """Return a reply function that understands free conversation; falls back to `reply` alone without a model key."""
 
     async def talk(sender: str, text: str, images: list, state: dict):
@@ -128,17 +128,32 @@ def wrap(reply: Reply, persona: str, commands: str, describe_state: Callable[[di
         except Exception:
             steps = [text]
 
+        first = not hist
+        if chat is not None and first and intro:
+            # first contact: show everything the agent can do, not a one-line hello
+            chat, steps = None, []
+            raw_intro = intro
+        else:
+            raw_intro = ""
+
         if chat is not None:
             answer = chat
         else:
             core = {k: v for k, v in state.items() if k != "_talk"}
-            raw = ""
+            raw = raw_intro
             for i, command in enumerate(steps):
                 core, raw = await reply(sender, command, images if i == 0 else [], core or {})
             state = {**(core or {}), "_talk": hist}
             answer = raw
             hidden, links = _hide_links(raw)
-            ask = [{"role": "system", "content": _polish_prompt(persona, lang)},
+            if raw_intro and not steps:
+                system = (f"Translate this chat agent's self-introduction faithfully into {lang}. Keep every section, bullet, "
+                          "emoji and bold heading; keep the names of the looks/themes in English; turn example commands in "
+                          f"backticks into natural phrases a person would type in {lang}. Output only the translation.")
+            else:
+                system = _polish_prompt(persona, lang) if links else _polish_prompt(persona, lang).split(" Rules:")[0] + (
+                    " Rules: keep song titles, artist names and the card's own wording unchanged; add no facts.")
+            ask = [{"role": "system", "content": system},
                    {"role": "user", "content": f"Person's message:\n{text or '(sent a photo)'}\n\nEngine's answer:\n{hidden}"}]
             for attempt in range(2):                                   # one retry if a link token went missing
                 try:
@@ -149,7 +164,8 @@ def wrap(reply: Reply, persona: str, commands: str, describe_state: Callable[[di
                 if polished and not missing:
                     for t, u in links.items():
                         polished = polished.replace(t, u)
-                    answer = polished
+                    if not re.search(r"\[\[\s*L\s*\d+\s*\]\]", polished):   # no stray or invented tokens left
+                        answer = polished
                     break
                 ask = ask + [{"role": "assistant", "content": polished},
                              {"role": "user", "content": "You left out " + ", ".join(missing) + ". Rewrite it with every token included."}]

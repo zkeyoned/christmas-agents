@@ -42,7 +42,17 @@ EXAMPLES = """- (photo) "配首安静点的歌" -> ["something calm"]   (photo) 
 - "这张图配首歌 https://example.com/p.jpg" -> ["https://example.com/p.jpg"]
 - a playlist link -> ["<the link>"]"""
 
-attach_chat(agent, talk.wrap(reply, PERSONA, HELP, _snap_state, EXAMPLES), HELP)
+INTRO = """\
+📸 **I'm Snaptune — send me a photo and I'll find the one song that fits it.**
+
+- You get **a page made for your photo**: the photo, the song playing over it, a line on why it fits, and a poster sized for Stories.
+- Add a wish if you like: calm, jazzy, no vocals, upbeat — or "make it Christmas" for a holiday song.
+- 🎵 Every mood has 30+ hand-checked songs with real 30-second previews. Paste your Apple Music or Spotify playlist and I'll pick from *your* songs first.
+- Not quite right? "another", or take runner-up 1/2/3. Say "journal" to see every photo and song you've kept.
+
+Attach a photo with the ➕ button to start."""
+
+attach_chat(agent, talk.wrap(reply, PERSONA, HELP, _snap_state, EXAMPLES, INTRO), INTRO)
 
 if __name__ == "__main__":
     print(f"[snaptune-photo-dj] address: {agent.address}")

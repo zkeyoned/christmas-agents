@@ -48,14 +48,16 @@ def prefs_of(text: str) -> str:
 def describe(m: dict, first: bool = True) -> str:
     song = m["song"]
     lines = [
-        f"**{song['title']}** — {song['artist']}",
+        f"### 🎧 [Open your photo with its song]({m['moment_url']})",
+        "_Your photo, the song playing over it, why it fits, and a poster to share — one page, made for this photo._",
         "",
+        f"**{song['title']}** — {song['artist']}",
         f"_{m['why']}_" if m.get("why") else f"_{m.get('caption', '')}_",
         "",
-        f"[▶ Play the 30-second preview]({song['preview_url']})" if song.get("preview_url") else "",
-        f"[Open the song page]({m['moment_url']}) · [Share poster]({m['poster_url']}?fmt=story)",
+        f"![your photo with its song]({m['poster_url']}?fmt=square)",
         "",
-        f"![poster]({m['poster_url']}?fmt=square)",
+        (f"[Share the poster]({m['poster_url']}?fmt=story)"
+         + (f" · [just the 30-second audio]({song['preview_url']})" if song.get("preview_url") else "")),
     ]
     alts = m.get("alternatives") or []
     if alts:

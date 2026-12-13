@@ -38,7 +38,7 @@ def test_photo_in_gives_song_why_preview_and_poster():
     seen = []
     state, reply = run({}, "something jazzy", [b"\xff\xd8fakejpeg"], seen)
     assert "**Banana Pancakes** — Jack Johnson" in reply and "Warm light" in reply
-    assert "30-second preview" in reply and "poster.png" in reply and "Also fits" in reply
+    assert "Open your photo with its song" in reply and "30-second audio" in reply and "poster.png" in reply and "Also fits" in reply
     method, path, body = seen[0]
     assert path == "/api/moment" and b"jazzy" in body and b"asi-" in body and b"agent1qperson" not in body
     assert state["last"] == "m1" and state["key"] == "keym1"
